@@ -94,7 +94,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://milkmoli.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-12-05T10:42:00.000Z">
-<meta property="article:modified_time" content="2026-12-06T07:05:55.312Z">
+<meta property="article:modified_time" content="2026-12-06T07:37:11.894Z">
 <meta property="article:author" content="milkmoli">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://milkmoli.github.io/images/redefine-og.webp">
@@ -469,8 +469,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-06 15:05:55</span>
-            <span class="mobile">2026-12-06 15:05:55</span>
+            <span class="desktop">2026-12-06 15:37:11</span>
+            <span class="mobile">2026-12-06 15:37:11</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -512,8 +512,9 @@
       --text-bubble-right: #ffffff;
       --input-bg: #f2f5f9;
       --accent: #007aff;
+      --phone-border: #e0e0e0;
     }
-    /* Redefine 主题深色模式适配 (根据你的博客实际类名) */
+    /* Redefine 主题深色模式适配 */
     .swup-enabled.dark .galgame-container, 
     .dark .galgame-container {
       --bg-main: #1a1a1a;
@@ -526,46 +527,73 @@
       --text-bubble-right: #ffffff;
       --input-bg: #2c2c2c;
       --accent: #0a84ff;
+      --phone-border: #333333;
     }
 
-<pre><code>.galgame-container {
-  max-width: 500px;
-  height: 650px;
-  margin: 30px auto;
+<pre><code>/* 手机外框样式 */
+.galgame-container {
+  max-width: 400px;
+  height: 700px;
+  margin: 40px auto;
   background-color: var(--bg-main);
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border-radius: 40px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15), inset 0 0 0 8px var(--phone-border);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif;
   position: relative;
   border: 1px solid var(--border-color);
-  transition: background-color 0.3s, border-color 0.3s;
+  transition: all 0.3s;
 }
 
-/* 顶部标题栏 */
+/* 顶部标题栏 (模拟手机刘海/状态栏) */
 .gg-header {
-  padding: 15px 20px;
+  padding: 25px 20px 15px 20px;
   background-color: var(--bg-chat);
   border-bottom: 1px solid var(--border-color);
   font-weight: bold;
   color: var(--text-main);
   text-align: center;
-  font-size: 16px;
-  transition: background-color 0.3s;
+  font-size: 15px;
+  position: relative;
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
 }
 
-/* 遮罩层 (开始按钮) */
+/* 模拟听筒 */
+.gg-header::before {
+  content: &#39;&#39;;
+  position: absolute;
+  top: 10px; left: 50%; transform: translateX(-50%);
+  width: 50px; height: 4px;
+  background-color: var(--border-color);
+  border-radius: 10px;
+}
+
+/* 聊天区域 */
+.gg-chat-area {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  scroll-behavior: smooth;
+  position: relative;
+}
+
+/* 遮罩层 (仅在聊天区域内) */
 .gg-overlay {
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(0,0,0,0.4);
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.2);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 100;
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(2px);
+  border-radius: 20px;
 }
 .gg-start-btn {
   background-color: var(--accent);
@@ -581,28 +609,28 @@
 }
 .gg-start-btn:hover { transform: scale(1.05); }
 
-/* 聊天区域 */
-.gg-chat-area {
-  flex: 1;
-  padding: 20px;
-  overflow-y: auto;
+/* 系统提示 (蓝色大号) */
+.gg-system {
   display: flex;
-  flex-direction: column;
-  gap: 15px;
-  scroll-behavior: smooth;
+  justify-content: center;
+  margin: 10px 0;
+}
+.gg-system span {
+  background-color: rgba(0, 122, 255, 0.1);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: bold;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 122, 255, 0.2);
 }
 
-/* 系统提示和时间戳 */
-.gg-system, .gg-time {
+/* 时间戳 */
+.gg-time {
   text-align: center;
   font-size: 12px;
   color: var(--text-sub);
   margin: 5px 0;
-}
-.gg-system span, .gg-time span {
-  background-color: var(--input-bg);
-  padding: 4px 10px;
-  border-radius: 10px;
 }
 
 /* 消息行容器 */
@@ -617,7 +645,7 @@
 /* 头像 (像素风) */
 .gg-avatar {
   width: 40px; height: 40px;
-  border-radius: 4px;
+  border-radius: 6px;
   background-color: var(--input-bg);
   overflow: hidden;
   flex-shrink: 0;
@@ -673,6 +701,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
 }
 
 /* 预设文本按钮 */
@@ -681,6 +711,7 @@
   flex-wrap: wrap;
   gap: 8px;
   padding: 0 10px;
+  min-height: 30px;
 }
 .gg-preset-btn {
   background-color: rgba(0, 122, 255, 0.1);
@@ -691,6 +722,7 @@
   font-size: 13px;
   cursor: pointer;
   transition: all 0.2s;
+  animation: msgFadeIn 0.3s ease-out;
 }
 .gg-preset-btn:hover { background-color: var(--accent); color: white; }
 
@@ -710,9 +742,11 @@
   border-radius: 20px;
   outline: none;
   font-size: 15px;
-  transition: border-color 0.3s;
+  transition: all 0.3s;
 }
 .gg-input:focus { border-color: var(--accent); }
+.gg-input:disabled { opacity: 0.5; }
+
 .gg-send-btn {
   background-color: var(--accent);
   color: white;
@@ -722,8 +756,19 @@
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
+  transition: all 0.2s;
 }
 .gg-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 输入框抖动错误提示 */
+.shake { animation: shake 0.3s; }
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(5px); }
+  50% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
 
 @keyframes msgFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
@@ -734,20 +779,20 @@
   <div class="gg-header">✉️ Blue Archive - 秘密频道</div>
   
   <!-- 聊天框 -->
-  <div class="gg-chat-area" id="gg-chat-box"></div>
+  <div class="gg-chat-area" id="gg-chat-box">
+    <!-- 开始按钮遮罩，放在聊天区域内 -->
+    <div class="gg-overlay" id="gg-overlay">
+      <button class="gg-start-btn" id="gg-start-btn">▶ 开始对话</button>
+    </div>
+  </div>
 
   <!-- 底部交互区 -->
   <div class="gg-input-area">
     <div class="gg-presets" id="gg-presets-box"></div>
     <div class="gg-input-row">
-      <input type="text" class="gg-input" id="gg-input" placeholder="输入消息或点击上方预设..." autocomplete="off">
-      <button class="gg-send-btn" id="gg-send">发送</button>
+      <input type="text" class="gg-input" id="gg-input" placeholder="输入消息..." autocomplete="off" disabled>
+      <button class="gg-send-btn" id="gg-send" disabled>发送</button>
     </div>
-  </div>
-
-  <!-- 开始遮罩 -->
-  <div class="gg-overlay" id="gg-overlay">
-    <button class="gg-start-btn" id="gg-start-btn">▶ 开始对话</button>
   </div>
 </div>
 
@@ -758,7 +803,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================
   const script = [
     { type: 'time', text: '10:00 AM' },
-    { type: 'system', text: '你进入了秘密频道' },
+    { type: 'system', text: 'Koharu 进入了秘密频道' },
     { type: 'message', speaker: 'left', name: 'Koharu', text: '老师！你终于来了！' },
     { type: 'message', speaker: 'left', name: 'Koharu', text: '我刚才不小心把照片发到公屏上了...', delay: 1500 },
     { type: 'message', speaker: 'left', name: 'Koharu', text: 'KJASDKJSAGFBKSA', delay: 1000 },
@@ -783,6 +828,9 @@ document.addEventListener("DOMContentLoaded", () => {
     right: 'https://api.dicebear.com/7.x/pixel-art/svg?seed=Sensei&backgroundColor=b6e3f4'
   };
 
+  // 白名单：允许发送的文本（预设 + 暗号）
+  const allowedTexts = ['On my way-', '怎么回事？', '123'];
+
   // ==========================================
   // 2. DOM 元素获取与状态管理
   // ==========================================
@@ -793,7 +841,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const overlay = document.getElementById('gg-overlay');
   const startBtn = document.getElementById('gg-start-btn');
   
-  let currentScriptIndex = 0;
   let isWaitingForReply = false;
   let isPlaying = false;
 
@@ -828,7 +875,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (item.type === 'time') {
       const div = document.createElement('div');
       div.className = 'gg-time';
-      div.innerHTML = `<span>${item.text}</span>`;
+      div.innerText = item.text;
       chatBox.appendChild(div);
     } 
     else if (item.type === 'system') {
@@ -901,7 +948,7 @@ document.addEventListener("DOMContentLoaded", () => {
         await sleep(item.delay || 800 + Math.random() * 500);
         removeTyping();
       } else if (item.type === 'system') {
-        await sleep(500);
+        await sleep(800);
       }
 
       renderMessage(item);
@@ -925,6 +972,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const text = inputElement.value.trim();
     if (!text) return;
 
+    // 拦截非白名单内容
+    if (!allowedTexts.includes(text)) {
+      // 清空输入框并抖动提示
+      inputElement.value = '';
+      inputElement.classList.add('shake');
+      setTimeout(() => inputElement.classList.remove('shake'), 300);
+      return;
+    }
+
     // 清空输入框
     inputElement.value = '';
 
@@ -942,7 +998,7 @@ document.addEventListener("DOMContentLoaded", () => {
         playScript(hiddenScript);
       }, 500);
     } else {
-      // 普通回复，这里只是演示，可以让 NPC 给出通用回复或触发下一段剧情
+      // 普通回复处理（如果处于等待预设状态）
       if (isWaitingForReply) {
         setTimeout(async () => {
           showTyping('Koharu');
@@ -963,7 +1019,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // 开始按钮
   startBtn.addEventListener('click', () => {
     overlay.style.display = 'none'; // 隐藏遮罩
-    playScript(script); // 开始播放
+    inputElement.disabled = false; // 启用输入框
+    sendBtn.disabled = false;      // 启用发送按钮
+    playScript(script);            // 开始播放
   });
 });
 </script>
@@ -973,7 +1031,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <h3 id="1-核心架构与文本管理"><a href="#1-核心架构与文本管理" class="headerlink" title="1. 核心架构与文本管理"></a>1. 核心架构与文本管理</h3><p>很多教程会把文本硬编码在 DOM 操作里，导致代码极其混乱。在这个例子中，我使用了<strong>类似 Galgame 剧本的数据结构</strong>。你可以看到在 <code>script</code> 变量中，所有的对话被抽离成了一个 JSON 数组。</p>
 <pre><code class="language-javascript">const script = [
   { type: &#39;time&#39;, text: &#39;10:00 AM&#39; },
-  { type: &#39;system&#39;, text: &#39;你进入了秘密频道&#39; },
+  { type: &#39;system&#39;, text: &#39;Koharu 进入了秘密频道&#39; },
   { type: &#39;message&#39;, speaker: &#39;left&#39;, name: &#39;Koharu&#39;, text: &#39;老师！...&#39;, delay: 1500 },
   { type: &#39;presets&#39;, options: [&#39;On my way-&#39;, &#39;怎么回事？&#39;] }
 ];
@@ -992,7 +1050,7 @@ document.addEventListener("DOMContentLoaded", () => {
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-06 15:05:55
+                    :</strong> 2026-12-06 15:37:11
             </li>
         
         <li>
