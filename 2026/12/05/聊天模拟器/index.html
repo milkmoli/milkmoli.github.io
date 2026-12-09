@@ -94,7 +94,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://milkmoli.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-12-05T10:42:00.000Z">
-<meta property="article:modified_time" content="2026-12-09T13:27:17.435Z">
+<meta property="article:modified_time" content="2026-12-09T14:33:10.864Z">
 <meta property="article:author" content="milkmoli">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://milkmoli.github.io/images/redefine-og.webp">
@@ -469,8 +469,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-09 21:27:17</span>
-            <span class="mobile">2026-12-09 21:27:17</span>
+            <span class="desktop">2026-12-09 22:33:10</span>
+            <span class="mobile">2026-12-09 22:33:10</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -633,6 +633,7 @@
     }
     .galgame-container .gg-msg-row.right { justify-content: flex-end; }
     .galgame-container .gg-avatar {
+      position: relative;
       display: grid;
       flex: 0 0 auto;
       place-items: center;
@@ -666,6 +667,7 @@
       color: var(--mt-right-text);
       box-shadow: 0 4px 12px -6px rgba(63, 140, 243, .9);
     }
+    .galgame-container .gg-bubble-in { animation: mtPop .26s ease both; }
     /* ---------- 7. 图片消息 ---------- */
     .galgame-container .gg-img-card {
       max-width: 250px;
@@ -746,24 +748,31 @@
       border-top: 1px solid var(--mt-border);
       background: var(--mt-surface);
     }
-    .galgame-container .gg-presets { display: flex; flex-wrap: wrap; gap: 8px; }
-    .galgame-container .gg-presets:empty { display: none; }
+    .galgame-container .gg-choice-row { display: flex; align-items: center; height: 45px; }
+    .galgame-container .gg-choice-row[hidden] { display: none; }
+    .galgame-container .gg-choice-scroll { display: flex; gap: 8px; width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+    .galgame-container .gg-choice-scroll::-webkit-scrollbar { display: none; }
     .galgame-container .gg-preset-btn {
-      padding: 7px 14px;
+      flex: 0 0 auto;
+      height: 36px;
+      padding: 0 15px;
       border: 1px solid var(--mt-pink) !important;
       border-radius: 999px;
       background: var(--mt-chip);
       color: var(--mt-chip-text);
       font-size: 13px;
+      white-space: nowrap;
       animation: mtIn .28s ease both;
       transition: transform .16s, background .2s, color .2s;
     }
     .galgame-container .gg-preset-btn:hover { background: var(--mt-pink); color: #fff; transform: translateY(-1px); }
-    .galgame-container .gg-input-row { display: flex; align-items: center; gap: 9px; }
+    .galgame-container .gg-input-row { display: flex; align-items: center; gap: 9px; height: 45px; }
+    .galgame-container .gg-input-row[hidden] { display: none; }
     .galgame-container .gg-input {
       flex: 1;
       min-width: 0;
-      padding: 11px 15px;
+      height: 45px;
+      padding: 0 15px;
       border: 1px solid var(--mt-border);
       border-radius: 999px;
       outline: none;
@@ -829,6 +838,7 @@
     .galgame-container .gg-start-btn:hover { transform: translateY(-2px); }
     /* ---------- 13. 动画 ---------- */
     @keyframes mtIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes mtPop { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes mtBounce { 0%, 80%, 100% { transform: scale(.5); opacity: .5; } 40% { transform: scale(1); opacity: 1; } }
     @keyframes mtRecall { to { opacity: 0; transform: translateX(-12px) scale(.96); } }
     .galgame-container .gg-msg-row.is-recalling { animation: mtRecall .34s ease forwards; }
@@ -848,6 +858,7 @@
     .galgame-container .gg-list[hidden] { display: none; }
     .galgame-container .gg-list-label { margin: 4px 6px 10px; color: var(--mt-sub); font-size: 12px; letter-spacing: .5px; }
     .galgame-container .gg-contact {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -865,6 +876,19 @@
     .galgame-container .gg-contact-name { color: var(--mt-text); font-size: 14px; font-weight: 800; }
     .galgame-container .gg-contact-preview { overflow: hidden; color: var(--mt-sub); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
     .galgame-container .gg-contact-meta { align-self: flex-start; color: var(--mt-sub); font-size: 11px; }
+    .galgame-container .gg-dot {
+      position: absolute;
+      top: 6px;
+      left: 46px;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--mt-surface);
+      border-radius: 50%;
+      background: #ff4b64;
+      box-shadow: 0 0 0 1px rgba(255, 75, 100, .35);
+      animation: mtPop .24s ease both;
+    }
+    .galgame-container .gg-dot[hidden] { display: none; }
     .galgame-container .gg-avatar-hanako { background: linear-gradient(135deg, #a9cdf2, #6ea6e0); box-shadow: 0 4px 10px -6px rgba(110, 166, 224, .9); }
     .galgame-container .gg-chat-area[hidden],
     .galgame-container .gg-input-area[hidden] { display: none; }
@@ -881,26 +905,30 @@
       <span class="gg-avatar gg-avatar-koharu">小</span>
       <span class="gg-contact-main">
         <span class="gg-contact-name">小春</span>
-        <span class="gg-contact-preview">补习部的模拟考成绩出来了……</span>
+        <span class="gg-contact-preview">老师！你现在有空吗！</span>
       </span>
       <span class="gg-contact-meta">19:20</span>
+      <span class="gg-dot" aria-label="有新消息"></span>
     </button>
     <button class="gg-contact" id="gg-contact-hanako" type="button">
       <span class="gg-avatar gg-avatar-hanako">花</span>
       <span class="gg-contact-main">
         <span class="gg-contact-name">花子</span>
-        <span class="gg-contact-preview">小春那孩子，刚才一直在笑哦</span>
+        <span class="gg-contact-preview">老师，晚上好呀。</span>
       </span>
       <span class="gg-contact-meta">19:34</span>
+      <span class="gg-dot" aria-label="有新消息"></span>
     </button>
   </div>
   <div class="gg-chat-area" id="gg-chat-koharu" role="log" aria-live="polite" aria-label="与小春的聊天记录" hidden></div>
   <div class="gg-chat-area" id="gg-chat-hanako" role="log" aria-live="polite" aria-label="与花子的聊天记录" hidden></div>
   <div class="gg-input-area" id="gg-input-area" hidden>
-    <div class="gg-presets" id="gg-presets-box"></div>
-    <div class="gg-input-row">
+    <div class="gg-input-row" id="gg-input-row">
       <input class="gg-input" id="gg-input" type="text" placeholder="输入消息…" autocomplete="off" maxlength="80" disabled>
       <button class="gg-send-btn" id="gg-send" type="button" aria-label="发送" disabled>➤</button>
+    </div>
+    <div class="gg-choice-row" id="gg-choice-row" hidden>
+      <div class="gg-choice-scroll" id="gg-choice-scroll"></div>
     </div>
   </div>
   <div class="gg-overlay" id="gg-overlay">
@@ -1088,15 +1116,17 @@
   var titleEl = $("#gg-title");
   var backBtn = $("#gg-back");
   var replayBtn = $("#gg-replay");
-  var presetsBox = $("#gg-presets-box");
+  var inputRow = $("#gg-input-row");
+  var choiceRow = $("#gg-choice-row");
+  var choiceScroll = $("#gg-choice-scroll");
   var inputArea = $("#gg-input-area");
   var inputEl = $("#gg-input");
   var sendBtn = $("#gg-send");
   var overlay = $("#gg-overlay");
   var startBtn = $("#gg-start-btn");
   var DEFAULT_PREVIEW = {
-    koharu: "补习部的模拟考成绩出来了……",
-    hanako: "小春那孩子，刚才一直在笑哦"
+    koharu: "老师！你现在有空吗！",
+    hanako: "老师，晚上好呀。"
   };
   var CHATS = {
     koharu: makeChat("koharu", "小春", "小", "k_start", "k_egg", "#gg-chat-koharu"),
@@ -1113,7 +1143,9 @@
       replies: FREE[key],
       box: root.querySelector(sel),
       previewEl: root.querySelector("#gg-contact-" + key + " .gg-contact-preview"),
+      dotEl: root.querySelector("#gg-contact-" + key + " .gg-dot"),
       defaultPreview: DEFAULT_PREVIEW[key],
+      unread: true,
       lines: [],
       pos: 0,
       pending: null,
@@ -1133,6 +1165,10 @@
   function scrollBottom(box) { box.scrollTo({ top: box.scrollHeight, behavior: "smooth" }); }
   function setInputEnabled(on) { inputEl.disabled = !on; sendBtn.disabled = !on; }
   function setPreview(chat, text) { if (chat.previewEl) chat.previewEl.textContent = text; }
+  /* 输入框和选项条占同一个位置、同高，切换时聊天区高度不变。 */
+  function showChoices() { inputRow.hidden = true; choiceRow.hidden = false; inputEl.blur(); }
+  function showTextInput() { inputRow.hidden = false; choiceRow.hidden = true; }
+  function markRead(chat) { chat.unread = false; if (chat.dotEl) chat.dotEl.hidden = true; }
   /* ============================================================
    * 四、渲染
    * ============================================================ */
@@ -1161,11 +1197,7 @@
     setPreview(chat, item.text);
     return row;
   }
-  function renderImage(box, chat, item) {
-    var row = el("div", "gg-msg-row left");
-    row.appendChild(avatarNode(chat));
-    var content = el("div", "gg-msg-content");
-    content.appendChild(el("div", "gg-name", chat.name));
+  function imageCard(item) {
     var card = el("div", "gg-img-card");
     var img = document.createElement("img");
     img.src = item.src;
@@ -1174,26 +1206,23 @@
     img.decoding = "async";
     card.appendChild(img);
     if (item.caption) card.appendChild(el("div", "gg-img-cap", item.caption));
-    content.appendChild(card);
-    row.appendChild(content);
-    box.appendChild(row);
-    scrollBottom(box);
-    setPreview(chat, "[图片]");
+    return card;
   }
   function renderChoice(chat, options) {
     if (chat !== activeChat) return;
-    presetsBox.innerHTML = "";
+    choiceScroll.innerHTML = "";
     options.forEach(function (opt) {
       var btn = el("button", "gg-preset-btn", opt.label);
       btn.type = "button";
       btn.addEventListener("click", function () {
-        presetsBox.innerHTML = "";
+        showTextInput();
         chat.pending = null;
         renderMessage(chat.box, chat, { from: "right", text: opt.label });
         play(chat, opt.next);
       });
-      presetsBox.appendChild(btn);
+      choiceScroll.appendChild(btn);
     });
+    showChoices();
   }
   function renderEvent(chat, item) {
     var card = el("div", "mt-event");
@@ -1223,28 +1252,33 @@
   function pushTyping(box, chat) {
     var row = el("div", "gg-msg-row left");
     row.appendChild(avatarNode(chat));
+    var content = el("div", "gg-msg-content");
+    content.appendChild(el("div", "gg-name", chat.name));
     var dots = el("div", "gg-typing");
     dots.appendChild(el("span"));
     dots.appendChild(el("span"));
     dots.appendChild(el("span"));
-    row.appendChild(dots);
+    content.appendChild(dots);
+    row.appendChild(content);
     box.appendChild(row);
     scrollBottom(box);
     return row;
   }
-  async function typing(box, chat, ms) {
-    var row = pushTyping(box, chat);
-    await sleep(ms + Math.random() * 180);
-    if (row.parentNode) row.remove();
+  /* 头像是行的一部分，先把「头像 + 名字」立住，再往同一个气泡里填内容。 */
+  function fillText(row, item) {
+    var bubble = el("div", "gg-bubble gg-bubble-in", item.text);
+    var dots = row.querySelector(".gg-typing");
+    var content = row.querySelector(".gg-msg-content");
+    if (dots) content.replaceChild(bubble, dots);
+    else content.appendChild(bubble);
   }
-  async function recallMessage(box, chat, item) {
-    var row = renderMessage(box, chat, { from: "left", text: item.text });
-    await sleep(1600);
-    row.classList.add("is-recalling");
-    await sleep(340);
-    if (row.parentNode) row.remove();
-    renderSystem(box, chat.name + " 撤回了一条消息");
-    setPreview(chat, "撤回了一条消息");
+  function fillImage(row, item) {
+    var card = imageCard(item);
+    card.classList.add("gg-bubble-in");
+    var dots = row.querySelector(".gg-typing");
+    var content = row.querySelector(".gg-msg-content");
+    if (dots) content.replaceChild(card, dots);
+    else content.appendChild(card);
   }
   /* ============================================================
    * 五、播放引擎
@@ -1260,29 +1294,49 @@
       return false;
     }
     if (line.type === "msg") {
-      if (line.from !== "right") await typing(box, chat, line.delay != null ? line.delay : 820);
-      if (token !== chat.token) return true;
-      renderMessage(box, chat, line);
+      if (line.from === "right") {
+        renderMessage(box, chat, line);
+      } else {
+        var mrow = pushTyping(box, chat);
+        await sleep(line.delay != null ? line.delay : 820);
+        if (token !== chat.token) { mrow.remove(); return true; }
+        fillText(mrow, line);
+        setPreview(chat, line.text);
+        scrollBottom(box);
+      }
       await sleep(240);
       return false;
     }
     if (line.type === "image") {
-      await typing(box, chat, line.delay != null ? line.delay : 820);
-      if (token !== chat.token) return true;
-      renderImage(box, chat, line);
+      var irow = pushTyping(box, chat);
+      await sleep(line.delay != null ? line.delay : 820);
+      if (token !== chat.token) { irow.remove(); return true; }
+      fillImage(irow, line);
+      setPreview(chat, "[图片]");
+      scrollBottom(box);
       await sleep(300);
       return false;
     }
     if (line.type === "recall") {
-      await typing(box, chat, line.delay != null ? line.delay : 800);
-      if (token !== chat.token) return true;
-      await recallMessage(box, chat, line);
+      var rrow = pushTyping(box, chat);
+      await sleep(line.delay != null ? line.delay : 800);
+      if (token !== chat.token) { rrow.remove(); return true; }
+      fillText(rrow, line);
+      setPreview(chat, line.text);
+      scrollBottom(box);
+      await sleep(1600);
+      if (token !== chat.token) { rrow.remove(); return true; }
+      rrow.classList.add("is-recalling");
+      await sleep(340);
+      if (rrow.parentNode) rrow.remove();
+      renderSystem(box, chat.name + " 撤回了一条消息");
+      setPreview(chat, "撤回了一条消息");
       await sleep(280);
       return false;
     }
     if (line.type === "choice") { chat.pending = line.options; renderChoice(chat, line.options); return true; }
-    if (line.type === "event") { renderEvent(chat, line); return true; }
-    if (line.type === "end") { renderEnd(chat); return true; }
+    if (line.type === "event") { showTextInput(); renderEvent(chat, line); return true; }
+    if (line.type === "end") { showTextInput(); renderEnd(chat); return true; }
     return false;
   }
   function play(chat, nodeKey) {
@@ -1318,7 +1372,7 @@
     chat.lines = SCRIPT[nodeKey] || [];
     chat.pos = 0;
     chat.pending = null;
-    presetsBox.innerHTML = "";
+    showTextInput();
     setInputEnabled(false);
     await pump(chat, token);
     if (token !== chat.token) return;
@@ -1327,14 +1381,17 @@
     chat.pending = saved.pending;
     if (chat !== activeChat) return;
     if (saved.pending) renderChoice(chat, saved.pending);
+    else showTextInput();
     setInputEnabled(true);
   }
   async function freeReply(chat) {
     var row = pushTyping(chat.box, chat);
     await sleep(900 + Math.random() * 500);
-    if (row.parentNode) row.remove();
-    if (chat !== activeChat) return;
-    renderMessage(chat.box, chat, { from: "left", text: pick(chat.replies) });
+    if (chat !== activeChat || !row.parentNode) { row.remove(); return; }
+    var text = pick(chat.replies);
+    fillText(row, { text: text });
+    setPreview(chat, text);
+    scrollBottom(chat.box);
   }
   function handleSend() {
     var chat = activeChat;
@@ -1351,19 +1408,21 @@
    * ============================================================ */
   function openChat(chat) {
     activeChat = chat;
+    markRead(chat);
     listEl.hidden = true;
     inputArea.hidden = false;
     backBtn.disabled = false;
     titleEl.textContent = chat.name;
     Object.keys(CHATS).forEach(function (k) { CHATS[k].box.hidden = CHATS[k] !== chat; });
-    presetsBox.innerHTML = "";
     if (!chat.started) {
       chat.started = true;
       chat.box.innerHTML = "";
+      showTextInput();
       play(chat, chat.rootKey);
       return;
     }
     if (chat.pending) renderChoice(chat, chat.pending);
+    else showTextInput();
     setInputEnabled(!chat.busy);
     if (!chat.busy && chat.pos < chat.lines.length) pump(chat, chat.token);
     scrollBottom(chat.box);
@@ -1374,7 +1433,7 @@
     inputArea.hidden = true;
     backBtn.disabled = true;
     titleEl.textContent = "MomoTalk";
-    presetsBox.innerHTML = "";
+    showTextInput();
     setInputEnabled(false);
     Object.keys(CHATS).forEach(function (k) { CHATS[k].box.hidden = true; });
   }
@@ -1385,7 +1444,7 @@
     chat.box.innerHTML = "";
     chat.started = true;
     setPreview(chat, chat.defaultPreview);
-    if (chat === activeChat) { presetsBox.innerHTML = ""; setInputEnabled(true); }
+    if (chat === activeChat) { showTextInput(); setInputEnabled(true); }
     play(chat, chat.rootKey);
   }
   /* ============================================================
@@ -1393,7 +1452,7 @@
    * ============================================================ */
   startBtn.addEventListener("click", function () {
     overlay.classList.add("is-hidden");
-    openChat(CHATS.koharu);
+    openList();
   });
   backBtn.addEventListener("click", function () {
     if (activeChat) openList();
@@ -1417,9 +1476,13 @@
 <hr>
 <h2 id="📖-教程：在-Hexo-文章里做一个-MomoTalk-风格的预设对话"><a href="#📖-教程：在-Hexo-文章里做一个-MomoTalk-风格的预设对话" class="headerlink" title="📖 教程：在 Hexo 文章里做一个 MomoTalk 风格的预设对话"></a>📖 教程：在 Hexo 文章里做一个 MomoTalk 风格的预设对话</h2><p>上面这个聊天窗口不是截图，是一段可以直接贴进 Markdown 的原生 HTML + CSS + JavaScript。它没有任何外部依赖：头像和图片是内联 SVG，字体用系统字体，断网也能跑。</p>
 <p>先看整体结构：</p>
-<div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">.galgame-container            手机外壳（定宽、圆角、纵向 flex）</span><br><span class="line">├─ .mt-header                 顶栏：返回 / 标题 / 重开</span><br><span class="line">├─ .gg-list                   会话列表（点返回键进来）</span><br><span class="line">├─ .gg-chat-area × 2          两个会话各自的聊天记录</span><br><span class="line">├─ .gg-input-area             预设按钮 + 输入框（两个会话共用）</span><br><span class="line">└─ .gg-overlay                开场遮罩</span><br></pre></td></tr></table></figure></div>
+<div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">.galgame-container            手机外壳（定宽、圆角、纵向 flex）</span><br><span class="line">├─ .mt-header                 顶栏：返回 / 标题 / 重开</span><br><span class="line">├─ .gg-list                   会话列表（点返回键进来）</span><br><span class="line">├─ .gg-chat-area × 2          两个会话各自的聊天记录</span><br><span class="line">├─ .gg-input-area             输入框 / 选项条（同一个位置，同高切换）</span><br><span class="line">└─ .gg-overlay                开场遮罩</span><br></pre></td></tr></table></figure></div>
 
-<p>有两个角色：小春和花子。点左上角返回可以去会话列表，选另一个人；切走再切回来，原来那局的记录和选项都还在。</p>
+<p>有两个角色：小春和花子。点”进入频道”不会直接跳进某个人的聊天，而是先落在会话列表——也就是显示对话对象的那一页，两个人都挂着未读红点，预览各自是第一句话。点进去红点消失，再按左上角返回，列表里显示的就是刚才那局的最后一句话；切走再切回来，原来那局的记录和选项都还在。</p>
+<p>未读状态就是一个字段加一个元素：</p>
+<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">unread</span>: <span class="literal">true</span>,                                                   <span class="comment">// 初始未读</span></span><br><span class="line"><span class="attr">dotEl</span>: root.<span class="title function_">querySelector</span>(<span class="string">&quot;#gg-contact-&quot;</span> + key + <span class="string">&quot; .gg-dot&quot;</span>),   <span class="comment">// 头像右上角那颗红点</span></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">markRead</span>(<span class="params">chat</span>) &#123; chat.<span class="property">unread</span> = <span class="literal">false</span>; chat.<span class="property">dotEl</span>.<span class="property">hidden</span> = <span class="literal">true</span>; &#125;</span><br></pre></td></tr></table></figure></div>
+
+<p><code>openChat</code> 第一行就 <code>markRead(chat)</code>，所以进来即已读；列表里预览则由每条消息渲染时顺手更新（后面第 8 节会讲）。</p>
 <h3 id="1-核心思路：把对话写成”剧本”，而不是一堆-DOM-操作"><a href="#1-核心思路：把对话写成”剧本”，而不是一堆-DOM-操作" class="headerlink" title="1. 核心思路：把对话写成”剧本”，而不是一堆 DOM 操作"></a>1. 核心思路：把对话写成”剧本”，而不是一堆 DOM 操作</h3><p>最容易写崩的做法，是每发一条消息就手写一次 <code>appendChild</code>。剧情一长，代码就没法看了。这里用的是<strong>节点图（node graph）</strong>：每个场景是一个 key，场景里是按顺序播放的指令数组。</p>
 <div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> <span class="variable constant_">SCRIPT</span> = &#123;</span><br><span class="line">  <span class="attr">k_start</span>: [</span><br><span class="line">    &#123; <span class="attr">type</span>: <span class="string">&quot;msg&quot;</span>, <span class="attr">from</span>: <span class="string">&quot;left&quot;</span>, <span class="attr">text</span>: <span class="string">&quot;老师！你现在有空吗！&quot;</span> &#125;,</span><br><span class="line">    &#123; <span class="attr">type</span>: <span class="string">&quot;choice&quot;</span>, <span class="attr">options</span>: [</span><br><span class="line">      &#123; <span class="attr">label</span>: <span class="string">&quot;要不要我帮你补习？&quot;</span>, <span class="attr">next</span>: <span class="string">&quot;k_tutor&quot;</span> &#125;,</span><br><span class="line">      &#123; <span class="attr">label</span>: <span class="string">&quot;两分而已，下次一定行&quot;</span>, <span class="attr">next</span>: <span class="string">&quot;k_comfort&quot;</span> &#125;</span><br><span class="line">    ]&#125;</span><br><span class="line">  ],</span><br><span class="line">  <span class="attr">k_tutor</span>: [ <span class="comment">/* … */</span> &#123; <span class="attr">type</span>: <span class="string">&quot;event&quot;</span>, <span class="attr">next</span>: <span class="string">&quot;k_story&quot;</span> &#125; ]</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure></div>
 
@@ -1475,29 +1538,42 @@
 </tr>
 </tbody></table>
 <p>好处很直接：加剧情 &#x3D; 往数组里加一行；改分支 &#x3D; 改 <code>next</code>；换角色 &#x3D; 换一棵 key 树。渲染代码一行都不用动。</p>
-<h3 id="2-播放引擎：用-await-串时间轴"><a href="#2-播放引擎：用-await-串时间轴" class="headerlink" title="2. 播放引擎：用 await 串时间轴"></a>2. 播放引擎：用 <code>await</code> 串时间轴</h3><p>核心就是一个 <code>async</code> 循环，<code>pos</code> 记住播到哪一行。左侧消息先出现”正在输入”的三个点，等一会儿再换成气泡：</p>
-<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">pump</span>(<span class="params">chat, token</span>) &#123;</span><br><span class="line">  chat.<span class="property">busy</span> = <span class="literal">true</span>;</span><br><span class="line">  <span class="keyword">while</span> (chat.<span class="property">pos</span> &lt; chat.<span class="property">lines</span>.<span class="property">length</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (token !== chat.<span class="property">token</span>) <span class="keyword">return</span>;        <span class="comment">// 被&quot;重新开始&quot;打断了</span></span><br><span class="line">    <span class="keyword">if</span> (chat !== activeChat) <span class="keyword">return</span>;         <span class="comment">// 被切到别的会话了，暂停</span></span><br><span class="line">    <span class="keyword">var</span> line = chat.<span class="property">lines</span>[chat.<span class="property">pos</span>];</span><br><span class="line">    <span class="keyword">if</span> (line.<span class="property">type</span> === <span class="string">&quot;msg&quot;</span>) &#123;</span><br><span class="line">      <span class="keyword">if</span> (line.<span class="property">from</span> === <span class="string">&quot;left&quot;</span>) <span class="keyword">await</span> <span class="title function_">typing</span>(chat.<span class="property">box</span>, chat, line.<span class="property">delay</span> != <span class="literal">null</span> ? line.<span class="property">delay</span> : <span class="number">820</span>);</span><br><span class="line">      <span class="title function_">renderMessage</span>(chat.<span class="property">box</span>, chat, line);</span><br><span class="line">      <span class="keyword">await</span> <span class="title function_">sleep</span>(<span class="number">240</span>);</span><br><span class="line">    &#125; <span class="keyword">else</span> <span class="keyword">if</span> (line.<span class="property">type</span> === <span class="string">&quot;choice&quot;</span>) &#123;</span><br><span class="line">      chat.<span class="property">pending</span> = line.<span class="property">options</span>;</span><br><span class="line">      <span class="title function_">renderChoice</span>(chat, line.<span class="property">options</span>);</span><br><span class="line">      <span class="keyword">return</span>;                                <span class="comment">// 关键：停下来等玩家</span></span><br><span class="line">    &#125;</span><br><span class="line">    chat.<span class="property">pos</span>++;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+<h3 id="2-播放引擎：用-await-串时间轴"><a href="#2-播放引擎：用-await-串时间轴" class="headerlink" title="2. 播放引擎：用 await 串时间轴"></a>2. 播放引擎：用 <code>await</code> 串时间轴</h3><p>核心就是一个 <code>async</code> 循环，<code>pos</code> 记住播到哪一行。左侧消息先立住”头像 + 名字”这一行，等一会儿再把三个点换成气泡：</p>
+<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">pump</span>(<span class="params">chat, token</span>) &#123;</span><br><span class="line">  chat.<span class="property">busy</span> = <span class="literal">true</span>;</span><br><span class="line">  <span class="keyword">while</span> (chat.<span class="property">pos</span> &lt; chat.<span class="property">lines</span>.<span class="property">length</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (token !== chat.<span class="property">token</span>) <span class="keyword">return</span>;        <span class="comment">// 被&quot;重新开始&quot;打断了</span></span><br><span class="line">    <span class="keyword">if</span> (chat !== activeChat) <span class="keyword">return</span>;         <span class="comment">// 被切到别的会话了，暂停</span></span><br><span class="line">    <span class="keyword">var</span> line = chat.<span class="property">lines</span>[chat.<span class="property">pos</span>];</span><br><span class="line">    <span class="keyword">if</span> (line.<span class="property">type</span> === <span class="string">&quot;msg&quot;</span>) &#123;</span><br><span class="line">      <span class="keyword">if</span> (line.<span class="property">from</span> === <span class="string">&quot;left&quot;</span>) &#123;</span><br><span class="line">        <span class="keyword">var</span> row = <span class="title function_">pushTyping</span>(chat.<span class="property">box</span>, chat);              <span class="comment">// 头像 + 名字 + 三个点</span></span><br><span class="line">        <span class="keyword">await</span> <span class="title function_">sleep</span>(line.<span class="property">delay</span> != <span class="literal">null</span> ? line.<span class="property">delay</span> : <span class="number">820</span>);</span><br><span class="line">        <span class="title function_">fillText</span>(row, line);                               <span class="comment">// 只把点换成气泡</span></span><br><span class="line">      &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="title function_">renderMessage</span>(chat.<span class="property">box</span>, chat, line);               <span class="comment">// 玩家自己发的不带头像</span></span><br><span class="line">      &#125;</span><br><span class="line">      <span class="keyword">await</span> <span class="title function_">sleep</span>(<span class="number">240</span>);</span><br><span class="line">    &#125; <span class="keyword">else</span> <span class="keyword">if</span> (line.<span class="property">type</span> === <span class="string">&quot;choice&quot;</span>) &#123;</span><br><span class="line">      chat.<span class="property">pending</span> = line.<span class="property">options</span>;</span><br><span class="line">      <span class="title function_">renderChoice</span>(chat, line.<span class="property">options</span>);</span><br><span class="line">      <span class="keyword">return</span>;                                <span class="comment">// 关键：停下来等玩家</span></span><br><span class="line">    &#125;</span><br><span class="line">    chat.<span class="property">pos</span>++;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
 
 <p>两个细节值得抄：</p>
 <ul>
 <li><strong><code>token</code> 计数器</strong>。点”重新开始”时 <code>chat.token++</code>，正在 <code>await</code> 的旧循环醒来会发现代号对不上，直接 <code>return</code>，不会把旧台词插进新对话里。这是异步动画最常见的一类 bug。</li>
 <li><strong><code>delay != null</code> 而不是 <code>line.delay || 820</code></strong>。后者在 <code>delay: 0</code> 时会错误地回退到默认值。</li>
 </ul>
-<p><code>renderMessage</code> 只用 <code>textContent</code> 写入文本：</p>
-<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">content.<span class="title function_">appendChild</span>(<span class="title function_">el</span>(<span class="string">&quot;div&quot;</span>, <span class="string">&quot;gg-bubble&quot;</span>, item.<span class="property">text</span>)); <span class="comment">// 内部是 textContent</span></span><br></pre></td></tr></table></figure></div>
+<p>这里有个容易做错的观感细节：如果”正在输入”只画一个孤零零的头像，等气泡到场时名字才跟着一起冒出来，看起来就是头像先飘出来、名字和内容又同时炸开。<strong>先立住”头像 + 名字”这一行，再往同一个气泡里填内容</strong>，一条消息就只入场一次：</p>
+<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">pushTyping</span>(<span class="params">box, chat</span>) &#123;                 <span class="comment">// 头像 + 名字 + 三个点，同时出现</span></span><br><span class="line">  <span class="keyword">var</span> row = <span class="title function_">el</span>(<span class="string">&quot;div&quot;</span>, <span class="string">&quot;gg-msg-row left&quot;</span>);</span><br><span class="line">  row.<span class="title function_">appendChild</span>(<span class="title function_">avatarNode</span>(chat));</span><br><span class="line">  <span class="keyword">var</span> content = <span class="title function_">el</span>(<span class="string">&quot;div&quot;</span>, <span class="string">&quot;gg-msg-content&quot;</span>);</span><br><span class="line">  content.<span class="title function_">appendChild</span>(<span class="title function_">el</span>(<span class="string">&quot;div&quot;</span>, <span class="string">&quot;gg-name&quot;</span>, chat.<span class="property">name</span>));</span><br><span class="line">  <span class="keyword">var</span> dots = <span class="title function_">el</span>(<span class="string">&quot;div&quot;</span>, <span class="string">&quot;gg-typing&quot;</span>);</span><br><span class="line">  dots.<span class="title function_">appendChild</span>(<span class="title function_">el</span>(<span class="string">&quot;span&quot;</span>));                  <span class="comment">// 一共三个</span></span><br><span class="line">  content.<span class="title function_">appendChild</span>(dots);</span><br><span class="line">  row.<span class="title function_">appendChild</span>(content);</span><br><span class="line">  box.<span class="title function_">appendChild</span>(row);</span><br><span class="line">  <span class="keyword">return</span> row;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">function</span> <span class="title function_">fillText</span>(<span class="params">row, item</span>) &#123;                   <span class="comment">// 只换气泡本体，头像和名字不动</span></span><br><span class="line">  <span class="keyword">var</span> bubble = <span class="title function_">el</span>(<span class="string">&quot;div&quot;</span>, <span class="string">&quot;gg-bubble gg-bubble-in&quot;</span>, item.<span class="property">text</span>);</span><br><span class="line">  row.<span class="title function_">querySelector</span>(<span class="string">&quot;.gg-msg-content&quot;</span>)</span><br><span class="line">     .<span class="title function_">replaceChild</span>(bubble, row.<span class="title function_">querySelector</span>(<span class="string">&quot;.gg-typing&quot;</span>));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
 
-<p>不要在这里用 <code>innerHTML</code> 拼字符串——哪怕内容是你自己写的，养成习惯也能顺手挡掉以后”让用户填昵称”带来的 XSS。</p>
-<p>再补一个指令：<code>recall</code>。撤回<strong>不是</strong>弹一条”对方撤回了一条消息”就完事——那样原消息还留在屏幕上，一眼就假。真正的做法是先把消息正常渲染出来，停一会儿，加个退场动画，再把它从 DOM 里删掉，最后才补系统提示：</p>
-<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">recallMessage</span>(<span class="params">box, chat, item</span>) &#123;</span><br><span class="line">  <span class="keyword">var</span> row = <span class="title function_">renderMessage</span>(box, chat, &#123; <span class="attr">from</span>: <span class="string">&quot;left&quot;</span>, <span class="attr">text</span>: item.<span class="property">text</span> &#125;);</span><br><span class="line">  <span class="keyword">await</span> <span class="title function_">sleep</span>(<span class="number">1600</span>);                        <span class="comment">// 让玩家看清这句话</span></span><br><span class="line">  row.<span class="property">classList</span>.<span class="title function_">add</span>(<span class="string">&quot;is-recalling&quot;</span>);        <span class="comment">// 淡出 + 左移</span></span><br><span class="line">  <span class="keyword">await</span> <span class="title function_">sleep</span>(<span class="number">340</span>);</span><br><span class="line">  row.<span class="title function_">remove</span>();                             <span class="comment">// 真的从 DOM 里删掉</span></span><br><span class="line">  <span class="title function_">renderSystem</span>(box, chat.<span class="property">name</span> + <span class="string">&quot; 撤回了一条消息&quot;</span>);  <span class="comment">// 再补系统提示</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+<p>气泡用 <code>gg-bubble-in</code> 单独 pop 一下，整行不再重播入场动画，所以不会出现”头像闪两次”。</p>
+<p>文本一律用 <code>textContent</code> 写入（<code>el()</code> 的第三个参数），不要用 <code>innerHTML</code> 拼字符串——哪怕内容是你自己写的，养成习惯也能顺手挡掉以后”让用户填昵称”带来的 XSS。</p>
+<p>再补一个指令：<code>recall</code>。撤回<strong>不是</strong>弹一条”对方撤回了一条消息”就完事——那样原消息还留在屏幕上，一眼就假。真正的做法是先把消息正常发出来，停一会儿，加个退场动画，再把它从 DOM 里删掉，最后才补系统提示：</p>
+<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> row = <span class="title function_">pushTyping</span>(box, chat);</span><br><span class="line"><span class="keyword">await</span> <span class="title function_">sleep</span>(item.<span class="property">delay</span> != <span class="literal">null</span> ? item.<span class="property">delay</span> : <span class="number">800</span>);</span><br><span class="line"><span class="title function_">fillText</span>(row, item);                      <span class="comment">// 正常发出来</span></span><br><span class="line"><span class="keyword">await</span> <span class="title function_">sleep</span>(<span class="number">1600</span>);                        <span class="comment">// 让玩家看清这句话</span></span><br><span class="line">row.<span class="property">classList</span>.<span class="title function_">add</span>(<span class="string">&quot;is-recalling&quot;</span>);        <span class="comment">// 淡出 + 左移</span></span><br><span class="line"><span class="keyword">await</span> <span class="title function_">sleep</span>(<span class="number">340</span>);</span><br><span class="line">row.<span class="title function_">remove</span>();                             <span class="comment">// 真的从 DOM 里删掉</span></span><br><span class="line"><span class="title function_">renderSystem</span>(box, chat.<span class="property">name</span> + <span class="string">&quot; 撤回了一条消息&quot;</span>);  <span class="comment">// 再补系统提示</span></span><br></pre></td></tr></table></figure></div>
 
 <p>顺序很重要：动画跑完再 <code>remove()</code>，否则会瞬移；系统提示放在 <code>remove()</code> 之后，时间线才对得上。</p>
-<h3 id="3-分支与关系事件卡"><a href="#3-分支与关系事件卡" class="headerlink" title="3. 分支与关系事件卡"></a>3. 分支与关系事件卡</h3><p><code>choice</code> 渲染出来的按钮，点击后做三件事：清空按钮 → 把玩家选择渲染成右侧蓝色气泡 → 跳进 <code>next</code> 节点。</p>
-<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">btn.<span class="title function_">addEventListener</span>(<span class="string">&quot;click&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">  presetsBox.<span class="property">innerHTML</span> = <span class="string">&quot;&quot;</span>;</span><br><span class="line">  chat.<span class="property">pending</span> = <span class="literal">null</span>;</span><br><span class="line">  <span class="title function_">renderMessage</span>(chat.<span class="property">box</span>, chat, &#123; <span class="attr">from</span>: <span class="string">&quot;right&quot;</span>, <span class="attr">text</span>: opt.<span class="property">label</span> &#125;);</span><br><span class="line">  <span class="title function_">play</span>(chat, opt.<span class="property">next</span>);</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure></div>
+<h3 id="3-分支与关系事件卡"><a href="#3-分支与关系事件卡" class="headerlink" title="3. 分支与关系事件卡"></a>3. 分支与关系事件卡</h3><p><code>choice</code> 渲染出来的按钮，点击后做三件事：收起选项条 → 把玩家选择渲染成右侧蓝色气泡 → 跳进 <code>next</code> 节点。</p>
+<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">btn.<span class="title function_">addEventListener</span>(<span class="string">&quot;click&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">  <span class="title function_">showTextInput</span>();                 <span class="comment">// 选项条收起，换回输入框</span></span><br><span class="line">  chat.<span class="property">pending</span> = <span class="literal">null</span>;</span><br><span class="line">  <span class="title function_">renderMessage</span>(chat.<span class="property">box</span>, chat, &#123; <span class="attr">from</span>: <span class="string">&quot;right&quot;</span>, <span class="attr">text</span>: opt.<span class="property">label</span> &#125;);</span><br><span class="line">  <span class="title function_">play</span>(chat, opt.<span class="property">next</span>);</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure></div>
 
 <p>关系事件卡是整页的”高光组件”，本质就是一个按钮，点完禁用自己再跳节点：</p>
 <div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">btn.<span class="title function_">addEventListener</span>(<span class="string">&quot;click&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">  btn.<span class="property">disabled</span> = <span class="literal">true</span>;</span><br><span class="line">  btn.<span class="property">textContent</span> = <span class="string">&quot;已解锁&quot;</span>;</span><br><span class="line">  <span class="title function_">play</span>(chat, item.<span class="property">next</span>);</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure></div>
 
 <p>想加第二条关系线？再加一个节点 key，把 <code>event</code> 指向它就行。</p>
+<p>选项放在哪里，很影响观感。最早的版本是”输入框上方再长出一行按钮”，结果它一出现就把聊天区顶高四十来像素，最后一句台词正好被切掉半行，看着像被面板盖住了。</p>
+<p>改成<strong>选项占用输入框的位置</strong>：</p>
+<div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">普通状态：[ 输入消息…                    ][➤]</span><br><span class="line">选项状态：[ 要不要我帮你补习？][两分而已，下次一定行 ]</span><br></pre></td></tr></table></figure></div>
+
+<p>两行都是 <code>height: 45px</code>，互斥显示（<code>hidden</code>），所以切换时聊天区高度一动不动，最后一条消息永远停在原位。选项数量多或者文字长，就让这一行横向滚动：</p>
+<div class="code-container" data-rel="Css"><figure class="iseeu highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-class">.gg-choice-row</span>  &#123; <span class="attribute">display</span>: flex; <span class="attribute">align-items</span>: center; <span class="attribute">height</span>: <span class="number">45px</span>; &#125;</span><br><span class="line"><span class="selector-class">.gg-choice-row</span><span class="selector-attr">[hidden]</span> &#123; <span class="attribute">display</span>: none; &#125;</span><br><span class="line"><span class="selector-class">.gg-choice-scroll</span> &#123; <span class="attribute">display</span>: flex; <span class="attribute">gap</span>: <span class="number">8px</span>; <span class="attribute">width</span>: <span class="number">100%</span>; <span class="attribute">overflow-x</span>: auto; <span class="attribute">scrollbar-width</span>: none; &#125;</span><br><span class="line"><span class="selector-class">.gg-preset-btn</span>  &#123; <span class="attribute">flex</span>: <span class="number">0</span> <span class="number">0</span> auto; <span class="attribute">height</span>: <span class="number">36px</span>; <span class="attribute">white-space</span>: nowrap; &#125;</span><br></pre></td></tr></table></figure></div>
+
+<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">showChoices</span>(<span class="params"></span>)   &#123; inputRow.<span class="property">hidden</span> = <span class="literal">true</span>;  choiceRow.<span class="property">hidden</span> = <span class="literal">false</span>; inputEl.<span class="title function_">blur</span>(); &#125;</span><br><span class="line"><span class="keyword">function</span> <span class="title function_">showTextInput</span>(<span class="params"></span>) &#123; inputRow.<span class="property">hidden</span> = <span class="literal">false</span>; choiceRow.<span class="property">hidden</span> = <span class="literal">true</span>; &#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>切回输入框的时机有三个：点了某个选项、进入 <code>event</code> 卡片、走到 <code>end</code>。所以 <code>handleLine</code> 里这两行要在渲染前先切回来：</p>
+<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (line.<span class="property">type</span> === <span class="string">&quot;event&quot;</span>) &#123; <span class="title function_">showTextInput</span>(); <span class="title function_">renderEvent</span>(chat, line); <span class="keyword">return</span> <span class="literal">true</span>; &#125;</span><br><span class="line"><span class="keyword">if</span> (line.<span class="property">type</span> === <span class="string">&quot;end&quot;</span>)   &#123; <span class="title function_">showTextInput</span>(); <span class="title function_">renderEnd</span>(chat);   <span class="keyword">return</span> <span class="literal">true</span>; &#125;</span><br></pre></td></tr></table></figure></div>
+
 <h3 id="4-输入框：自由回复和一个只有你知道的暗号"><a href="#4-输入框：自由回复和一个只有你知道的暗号" class="headerlink" title="4. 输入框：自由回复和一个只有你知道的暗号"></a>4. 输入框：自由回复和一个只有你知道的暗号</h3><p>输入框不是装饰。它有两个职责：</p>
 <ol>
 <li><strong>暗号</strong>：在 <code>handleSend</code> 里留一个只有你知道的字符串，命中就跳进一条隐藏支线。暗号别写进 placeholder、别写进任何提示文案——被提示的彩蛋就不叫彩蛋了。</li>
@@ -1505,6 +1581,7 @@
 </ol>
 <div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> <span class="variable constant_">SECRET_CODE</span> = <span class="string">&quot;……&quot;</span>;            <span class="comment">// 只有你知道，随时可以换</span></span><br><span class="line"><span class="keyword">if</span> (text === <span class="variable constant_">SECRET_CODE</span>) &#123; <span class="title function_">playSide</span>(chat, chat.<span class="property">eggKey</span>); <span class="keyword">return</span>; &#125;</span><br></pre></td></tr></table></figure></div>
 
+<p>有个副作用要知道：选项挂起时输入框会被选项条顶替，这段时间是打不了字的。想自由输入，要么先点一个选项，要么等对话走到 <code>end</code>——结束后输入框会回来。如果希望任何时候都能打字，可以给选项条加一个”⌨”按钮手动切回输入模式。</p>
 <p>如果你想要严格的 Galgame 体验，把 <code>freeReply()</code> 换成”提示请点击选项”即可；反过来想做成 AI 聊天，就把 <code>freeReply</code> 换成一次 <code>fetch</code>。</p>
 <p>还有一个容易忽略的点：中文输入法。用 <code>e.isComposing</code> 判断，否则按回车选词时会把半截拼音发出去。</p>
 <div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">inputEl.<span class="title function_">addEventListener</span>(<span class="string">&quot;keydown&quot;</span>, <span class="keyword">function</span> (<span class="params">e</span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (e.<span class="property">key</span> === <span class="string">&quot;Enter&quot;</span> &amp;&amp; !e.<span class="property">isComposing</span>) &#123; e.<span class="title function_">preventDefault</span>(); <span class="title function_">handleSend</span>(); &#125;</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure></div>
@@ -1585,14 +1662,15 @@
 </ul>
 <div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> saved = &#123; <span class="attr">lines</span>: chat.<span class="property">lines</span>, <span class="attr">pos</span>: chat.<span class="property">pos</span>, <span class="attr">pending</span>: chat.<span class="property">pending</span> &#125;;</span><br><span class="line"><span class="comment">// …播 egg…</span></span><br><span class="line">chat.<span class="property">lines</span> = saved.<span class="property">lines</span>; chat.<span class="property">pos</span> = saved.<span class="property">pos</span>; chat.<span class="property">pending</span> = saved.<span class="property">pending</span>;</span><br></pre></td></tr></table></figure></div>
 
-<p>顺带一个细节：列表里那条灰色预览也要跟着最新消息走，不能一直停在第一句。做法是在渲染函数末尾统一更新，图片消息单独显示 <code>[图片]</code>，重开时回落到这个会话的默认文案：</p>
-<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">setPreview</span>(<span class="params">chat, text</span>) &#123; <span class="keyword">if</span> (chat.<span class="property">previewEl</span>) chat.<span class="property">previewEl</span>.<span class="property">textContent</span> = text; &#125;</span><br><span class="line"><span class="comment">// renderMessage 末尾：setPreview(chat, item.text);</span></span><br><span class="line"><span class="comment">// renderImage 末尾：  setPreview(chat, &quot;[图片]&quot;);</span></span><br></pre></td></tr></table></figure></div>
+<p>顺带一个细节：列表里那条灰色预览也要跟着最新消息走，不能一直停在第一句。做法是在填充气泡的地方统一更新，图片消息单独显示 <code>[图片]</code>，重开时回落到这个会话的默认文案（也就是该会话的第一句话）：</p>
+<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">setPreview</span>(<span class="params">chat, text</span>) &#123; <span class="keyword">if</span> (chat.<span class="property">previewEl</span>) chat.<span class="property">previewEl</span>.<span class="property">textContent</span> = text; &#125;</span><br><span class="line"><span class="comment">// 文字消息：setPreview(chat, item.text);</span></span><br><span class="line"><span class="comment">// 图片消息：setPreview(chat, &quot;[图片]&quot;);</span></span><br><span class="line"><span class="comment">// 撤回：    setPreview(chat, &quot;撤回了一条消息&quot;);</span></span><br></pre></td></tr></table></figure></div>
 
 <p>因为预览元素就在列表里（列表只是被 <code>hidden</code>），所以不用管当前在哪个会话，改完立刻生效。</p>
+<p>未读红点同理：进会话时 <code>markRead</code> 把 <code>dotEl.hidden = true</code>，列表页只负责显示&#x2F;隐藏。想让”另一个人的新消息”也有红点，在任意时刻 <code>chat.dotEl.hidden = false</code> 并更新预览即可，不需要真的去改她的对话 DOM。</p>
 <h3 id="9-还可以往下加什么"><a href="#9-还可以往下加什么" class="headerlink" title="9. 还可以往下加什么"></a>9. 还可以往下加什么</h3><ul>
 <li><strong>选项倒计时</strong>：<code>choice</code> 时开一个 <code>setTimeout</code>，到点自动选默认项，Galgame 味更足。</li>
 <li><strong>已读回执</strong>：右侧气泡下加一行小字，延迟 1 秒出现。</li>
-<li><strong>打字速度分角色</strong>：在 <code>msg</code> 指令里加 <code>speed</code> 字段，<code>typing(ms)</code> 按角色取值。</li>
+<li><strong>打字速度分角色</strong>：在 <code>msg</code> 指令里加 <code>speed</code> 字段，<code>pushTyping</code> 的等待时间按角色取值。</li>
 <li><strong>本地存档</strong>：<code>localStorage</code> 存每个会话的节点与 <code>pos</code>，刷新后从断点继续。</li>
 <li><strong>多结局</strong>：把 <code>end</code> 换成 <code>if</code> 判断，不同分支跳到不同收尾节点。</li>
 <li><strong>群聊</strong>：把 <code>from</code> 从 <code>left</code> 扩展成角色 key，一个气泡数组里混排多个人的发言。</li>
@@ -1613,7 +1691,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-09 21:27:17
+                    :</strong> 2026-12-09 22:33:10
             </li>
         
         <li>
