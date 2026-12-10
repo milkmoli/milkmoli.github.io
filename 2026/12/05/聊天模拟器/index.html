@@ -94,7 +94,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://milkmoli.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-12-05T10:42:00.000Z">
-<meta property="article:modified_time" content="2026-12-09T14:33:10.864Z">
+<meta property="article:modified_time" content="2026-12-10T10:00:57.503Z">
 <meta property="article:author" content="milkmoli">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://milkmoli.github.io/images/redefine-og.webp">
@@ -469,8 +469,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-09 22:33:10</span>
-            <span class="mobile">2026-12-09 22:33:10</span>
+            <span class="desktop">2026-12-10 18:57</span>
+            <span class="mobile">2026-12-10 18:57</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -622,7 +622,7 @@
       scroll-behavior: smooth;
       overscroll-behavior: contain;
     }
-    .galgame-container .gg-chat-area::-webkit-scrollbar { width: 6px; }
+    .galgame-container .gg-chat-area::-webkit-scrollbar { width: 0; }
     .galgame-container .gg-chat-area::-webkit-scrollbar-thumb { background: var(--mt-border); border-radius: 3px; }
     /* ---------- 6. 消息行 ---------- */
     .galgame-container .gg-msg-row {
@@ -1579,7 +1579,7 @@
 <li><strong>暗号</strong>：在 <code>handleSend</code> 里留一个只有你知道的字符串，命中就跳进一条隐藏支线。暗号别写进 placeholder、别写进任何提示文案——被提示的彩蛋就不叫彩蛋了。</li>
 <li><strong>自由回复</strong>：其他任何文本都从 <code>FREE_REPLIES</code> 里随机抽一句回给你，让输入框不至于”死掉”。</li>
 </ol>
-<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> <span class="variable constant_">SECRET_CODE</span> = <span class="string">&quot;……&quot;</span>;            <span class="comment">// 只有你知道，随时可以换</span></span><br><span class="line"><span class="keyword">if</span> (text === <span class="variable constant_">SECRET_CODE</span>) &#123; <span class="title function_">playSide</span>(chat, chat.<span class="property">eggKey</span>); <span class="keyword">return</span>; &#125;</span><br></pre></td></tr></table></figure></div>
+<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> <span class="variable constant_">SECRET_CODE</span> = <span class="string">&quot;我喜欢你&quot;</span>;            <span class="comment">// 只有你知道，随时可以换</span></span><br><span class="line"><span class="keyword">if</span> (text === <span class="variable constant_">SECRET_CODE</span>) &#123; <span class="title function_">playSide</span>(chat, chat.<span class="property">eggKey</span>); <span class="keyword">return</span>; &#125;</span><br></pre></td></tr></table></figure></div>
 
 <p>有个副作用要知道：选项挂起时输入框会被选项条顶替，这段时间是打不了字的。想自由输入，要么先点一个选项，要么等对话走到 <code>end</code>——结束后输入框会回来。如果希望任何时候都能打字，可以给选项条加一个”⌨”按钮手动切回输入模式。</p>
 <p>如果你想要严格的 Galgame 体验，把 <code>freeReply()</code> 换成”提示请点击选项”即可；反过来想做成 AI 聊天，就把 <code>freeReply</code> 换成一次 <code>fetch</code>。</p>
@@ -1691,7 +1691,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-09 22:33:10
+                    :</strong> 2026-12-10 18:00:57
             </li>
         
         <li>
