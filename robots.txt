@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /
+Allow: /BingSiteAuth.xml
 
 # 仅供本人访问，不希望被搜索引擎收录
