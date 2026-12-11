@@ -94,7 +94,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://milkmoli.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-12-10T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-10T11:59:26.162Z">
+<meta property="article:modified_time" content="2026-12-10T12:31:07.271Z">
 <meta property="article:author" content="milkmoli">
 <meta property="article:tag" content="Hexo">
 <meta property="article:tag" content="JavaScript">
@@ -473,8 +473,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-10 19:59:26</span>
-            <span class="mobile">2026-12-10 19:59:26</span>
+            <span class="desktop">2026-12-10 20:31:07</span>
+            <span class="mobile">2026-12-10 20:31:07</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -554,7 +554,7 @@
 (function () {
   const container = document.getElementById('egg-demo');
   const reveal = document.getElementById('egg-reveal');
-  const text = container.textContent;
+  const text = container.textContent.trim();
   container.innerHTML = '';
   const targets = [1, 7, 10]; // 第 1、7、10 个字
   let idx = 0;
@@ -581,9 +581,9 @@
 </script>
 
 <style>
-#egg-demo { position: relative; cursor: default; }
-#egg-demo .egg-char { cursor: default; user-select: none; }
-#egg-hidden { display: none; }
+#egg-demo { position: relative; cursor: text; }
+#egg-demo .egg-char { cursor: text; }
+.egg-hidden { display: none; }
 </style>
 
 <hr>
@@ -599,7 +599,7 @@
 <li><code>user-select: none</code> —— 防止用户全选文本时把触发字选中，虽然这不是必须的，但可以增加一点隐蔽性。</li>
 </ul>
 <p>不加 <code>text-decoration: underline</code>，不加 <code>color</code>，不加 <code>cursor: pointer</code>，触发字看起来和普通字完全一样。</p>
-<h3 id="3-隐藏内容默认隐藏"><a href="#3-隐藏内容默认隐藏" class="headerlink" title="3. 隐藏内容默认隐藏"></a>3. 隐藏内容默认隐藏</h3><div class="code-container" data-rel="Css"><figure class="iseeu highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-id">#egg-hidden</span> &#123; <span class="attribute">display</span>: none; &#125;</span><br></pre></td></tr></table></figure></div>
+<h3 id="3-隐藏内容默认隐藏"><a href="#3-隐藏内容默认隐藏" class="headerlink" title="3. 隐藏内容默认隐藏"></a>3. 隐藏内容默认隐藏</h3><div class="code-container" data-rel="Css"><figure class="iseeu highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-class">.egg-hidden</span> &#123; <span class="attribute">display</span>: none; &#125;</span><br></pre></td></tr></table></figure></div>
 
 <p>全对后用 JavaScript 把 <code>egg-hidden</code> 移除，加上 <code>egg-shown</code>，内容就显示出来了。</p>
 <h2 id="可调整的地方"><a href="#可调整的地方" class="headerlink" title="可调整的地方"></a>可调整的地方</h2><table>
@@ -646,7 +646,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-10 19:59:26
+                    :</strong> 2026-12-10 20:31:07
             </li>
         
         <li>
