@@ -94,7 +94,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://milkmoli.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-12-12T14:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-12T13:23:56.807Z">
+<meta property="article:modified_time" content="2026-12-12T13:31:28.527Z">
 <meta property="article:author" content="milkmoli">
 <meta property="article:tag" content="Hexo">
 <meta property="article:tag" content="加密">
@@ -182,7 +182,7 @@
     
     
     
-<!-- hexo injector head_end start --><script>window.__TJM_DEFAULT__="tY9gW8ztwxvL2nrSxAw7MAVQZrAR7duX";</script><link rel="stylesheet" href="/css/tjm.css"><script src="/js/tjm-images.js"></script><script>(function(){if(window.__spaInlineLoader)return;window.__spaInlineLoader=true;var s=document.createElement("script");s.src="/js/spa-inline-scripts.js";s.async=false;document.head.appendChild(s);})();</script><link rel="stylesheet" href="/css/fancybox.css"><script>(function(){if(window.__fancyboxLoader)return;window.__fancyboxLoader=true;var files=["/js/fancybox.umd.js","/js/image-viewer.js"];for(var i=0;i<files.length;i++){var s=document.createElement("script");s.src=files[i];s.async=false;document.head.appendChild(s);}})();</script><script>(function(){if(window.__hbeInitLoader)return;window.__hbeInitLoader=true;var s=document.createElement("script");s.src="/js/hbe-init.js";s.async=false;document.head.appendChild(s);})();</script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
+<!-- hexo injector head_end start --><script>(function(){if(window.__spaInlineLoader)return;window.__spaInlineLoader=true;var s=document.createElement("script");s.src="/js/spa-inline-scripts.js";s.async=false;document.head.appendChild(s);})();</script><link rel="stylesheet" href="/css/fancybox.css"><script>(function(){if(window.__fancyboxLoader)return;window.__fancyboxLoader=true;var files=["/js/fancybox.umd.js","/js/image-viewer.js"];for(var i=0;i<files.length;i++){var s=document.createElement("script");s.src=files[i];s.async=false;document.head.appendChild(s);}})();</script><script>(function(){if(window.__hbeInitLoader)return;window.__hbeInitLoader=true;var s=document.createElement("script");s.src="/js/hbe-init.js";s.async=false;document.head.appendChild(s);})();</script><script>window.__TJM_DEFAULT__="tY9gW8ztwxvL2nrSxAw7MAVQZrAR7duX";</script><link rel="stylesheet" href="/css/tjm.css"><script src="/js/tjm-images.js"></script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
 
 
 <body>
@@ -468,8 +468,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-12 21:23:56</span>
-            <span class="mobile">2026-12-12 21:23:56</span>
+            <span class="desktop">2026-12-12 21:31:28</span>
+            <span class="mobile">2026-12-12 21:31:28</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -542,33 +542,25 @@
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
 			<p>把图片放在 GitHub 仓库当图床，方便是方便，但也有个问题：任何人拿到一张图的链接，顺着仓库地址点进去，就能看到我传过的所有图片。</p>
-<p>我想解决两件事：</p>
-<ol>
-<li>图床里的图不要以明文躺着，别人就算翻到仓库也只是一堆打不开的文件；</li>
-<li>某些文章里的图，要像文章加密那样，输入密码才显示。</li>
-</ol>
-<p>于是写了这个插件：图片先加密成 <code>.tjm</code>，网页读到之后再解密。</p>
-<h2 id="两层结构"><a href="#两层结构" class="headerlink" title="两层结构"></a>两层结构</h2><p>整站有一个内置的 32 位密钥，放在 <code>_config.yml</code> 里：</p>
-<div class="code-container" data-rel="Yaml"><figure class="iseeu highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">tjm:</span></span><br><span class="line">  <span class="attr">default_password:</span> <span class="string">&quot;这里是一串32位密钥&quot;</span></span><br></pre></td></tr></table></figure></div>
-
-<p>日常配图用它加密，网页加载后自动解密，读者完全感觉不到。这一层防的是“顺手翻仓库”，不是防破解——密钥最终要写进网页 JS，懂行的人能拿到。</p>
-<p>如果某篇文章要更严格，就在 front-matter 里写：</p>
-<div class="code-container" data-rel="Yaml"><figure class="iseeu highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">title:</span> <span class="string">某篇文章</span></span><br><span class="line"><span class="attr">tjm_password:</span> <span class="string">hello</span></span><br><span class="line"><span class="meta">---</span></span><br></pre></td></tr></table></figure></div>
-
-<p>这篇文章里的图片会先用内置密钥加密，再用 <code>hello</code> 加密一层，形成叠加。读者看到的只有占位图，输入 <code>hello</code> 之后才会解开外层、再解开内层，显示原图。</p>
+<p>所以做了这个插件：图片先加密成 <code>.tjm</code>，网页读到之后再解密。</p>
+<h2 id="两种模式"><a href="#两种模式" class="headerlink" title="两种模式"></a>两种模式</h2><p><strong>公开图</strong>：用站点内置的 32 位密钥加密，页面加载时自动解密，读者完全无感。这一层防的是“顺手翻仓库”，不是防破解——密钥最终要写进网页 JS，懂行的人能拿到。</p>
+<p><strong>私密图</strong>：用你自己设的密码加密，页面只显示占位图，输入密码后才解密。适合真正不想让人随便看的内容。</p>
+<p>两种模式在加密工具里选，不需要改代码。</p>
+<p>下面这张是工具本体的截图，用内置密钥加密的，你应该能直接看到：</p>
+<p><figure class="tjm-figure"><figure class="image-caption"><img class="tjm-img" src="/images/tjm-lock.svg" data-tjm-src="/images/tjm-guide-public.png.tjm" alt="加密工具界面"><figcaption>加密工具界面</figcaption></figure></figure></p>
 <h2 id="文件格式"><a href="#文件格式" class="headerlink" title="文件格式"></a>文件格式</h2><p><code>.tjm</code> 是个很简单的容器：</p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">magic   4B   &quot;TJM2&quot;</span><br><span class="line">flags   1B   bit0 = 内置密钥加密</span><br><span class="line">iter    4B   PBKDF2 迭代次数</span><br><span class="line">salt   16B</span><br><span class="line">nonce  12B</span><br><span class="line">data    N    AES-256-GCM 密文 + 16B tag</span><br></pre></td></tr></table></figure></div>
 
-<p>密钥用 PBKDF2-SHA256 从密码派生，迭代 60 万次，再用 AES-256-GCM 加密。GCM 自带校验，密码不对会直接解密失败，不需要额外存校验值。</p>
-<h2 id="加密工具"><a href="#加密工具" class="headerlink" title="加密工具"></a>加密工具</h2><p>工具在 <code>_tools/tjm-gui</code>，双击 <code>启动.bat</code>（或者打包好的 <code>tjm.exe</code>）会打开一个本地页面：</p>
-<ul>
-<li>拖入图片</li>
-<li>选模式：内置密钥 &#x2F; 文章密码（叠加加密）</li>
-<li>选输出目录，点开始加密</li>
-</ul>
-<p>输出就是 <code>photo.jpg.tjm</code>，上传到图床仓库即可。加密在本地完成，密码不会发到任何服务器。</p>
-<p>也有命令行：</p>
-<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">node _tools/tjm-gui/cli.js encrypt photo.jpg --<span class="built_in">builtin</span></span><br><span class="line">node _tools/tjm-gui/cli.js encrypt secret.jpg --password hello --double</span><br></pre></td></tr></table></figure></div>
+<p>密钥用 PBKDF2-SHA256 从密码派生，迭代 60 万次，再用 AES-256-GCM 加密。GCM 自带校验，密码不对会直接解密失败，所以不需要额外存校验值。</p>
+<h2 id="加密工具"><a href="#加密工具" class="headerlink" title="加密工具"></a>加密工具</h2><p>工具在 <code>_tools/tjm-gui</code>，双击 <code>tjm.exe</code> 打开一个本地页面：</p>
+<ol>
+<li>拖入图片；</li>
+<li>选模式：内置密码 &#x2F; 自定义密码；</li>
+<li>选输出目录；</li>
+<li>点开始加密，得到 <code>photo.jpg.tjm</code>。</li>
+</ol>
+<p>加密在本地完成，密码不会发到任何服务器。也有命令行：</p>
+<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">node _tools/tjm-gui/cli.js encrypt photo.jpg --<span class="built_in">builtin</span></span><br><span class="line">node _tools/tjm-gui/cli.js encrypt secret.jpg --password hello</span><br></pre></td></tr></table></figure></div>
 
 <h2 id="网页端怎么解密"><a href="#网页端怎么解密" class="headerlink" title="网页端怎么解密"></a>网页端怎么解密</h2><p>Hexo 渲染时，<code>scripts/tjm-images.js</code> 会把所有指向 <code>.tjm</code> 的图片换成占位图，并记住原始地址；同时在页面里注入内置密钥和一个解锁框。</p>
 <p>浏览器加载后：</p>
@@ -576,28 +568,34 @@
 <li>先用内置密钥试着解每张图，能解开就直接显示；</li>
 <li>解不开的标记为“需要密码”；</li>
 <li>如果有需要密码的图，就显示解锁框；</li>
-<li>读者输入密码后，先解外层，如果里面还是 <code>.tjm</code>，再用内置密钥解内层。</li>
+<li>读者输入密码后，用输入的密码解开剩下的图。</li>
 </ol>
-<p>整个过程都在浏览器里完成，密码只存在于内存和会话存储里。</p>
-<h2 id="使用步骤"><a href="#使用步骤" class="headerlink" title="使用步骤"></a>使用步骤</h2><ol>
-<li>用工具加密图片，得到 <code>.tjm</code>；</li>
-<li>上传到图床仓库，拿到 jsDelivr 链接；</li>
-<li>文章里正常写图片语法：</li>
-</ol>
+<p>整个过程都在浏览器里完成，密码只存在于内存和会话存储中。</p>
+<h2 id="在文章里使用"><a href="#在文章里使用" class="headerlink" title="在文章里使用"></a>在文章里使用</h2><p>普通图片，加密后直接引用：</p>
 <div class="code-container" data-rel="Markdown"><figure class="iseeu highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">![<span class="string">配图</span>](<span class="link">https://cdn.jsdelivr.net/gh/用户名/仓库/路径/photo.jpg.tjm</span>)</span><br></pre></td></tr></table></figure></div>
 
-<ol start="4">
-<li>要密码的文章，在 front-matter 加 <code>tjm_password</code>，并用同一个密码对图片做叠加加密。</li>
-</ol>
+<p>私密图片，用自定义密码加密，并在 front-matter 里声明同一个密码：</p>
+<div class="code-container" data-rel="Yaml"><figure class="iseeu highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">title:</span> <span class="string">某篇文章</span></span><br><span class="line"><span class="attr">tjm_password:</span> <span class="string">hello</span></span><br><span class="line"><span class="attr">tjm_hint:</span> <span class="string">密码提示</span></span><br><span class="line"><span class="meta">---</span></span><br></pre></td></tr></table></figure></div>
+
+<p>页面会显示占位图和密码框。front-matter 里的密码只输出一个 PBKDF2 校验值，不会出现在 HTML 里。</p>
+<h2 id="本文的演示"><a href="#本文的演示" class="headerlink" title="本文的演示"></a>本文的演示</h2><p>下面这张图是用 <code>hello</code> 加密的，你现在看到的应该只是占位图。在文末的框里输入 <code>hello</code>，它就会显示出来：</p>
+<p><figure class="tjm-figure"><figure class="image-caption"><img class="tjm-img" src="/images/tjm-lock.svg" data-tjm-src="/images/tjm-guide-secret.jpg.tjm" alt="示例私密图"><figcaption>示例私密图</figcaption></figure></figure></p>
 <h2 id="几个坑"><a href="#几个坑" class="headerlink" title="几个坑"></a>几个坑</h2><ul>
 <li>文件名不要以 <code>_</code> 开头，Hexo 会忽略。</li>
 <li><code>.tjm</code> 需要跨域读取，用 jsDelivr，别用 raw.githubusercontent.com。</li>
-<li>叠加加密的图，外层密码一旦忘记就解不开了，没有找回机制。</li>
+<li>自定义密码忘记就解不开了，没有找回机制。</li>
 <li>仓库历史里的旧明文图片不会自动消失，要清理得改 git 历史。</li>
-<li>内置密钥是公开的，真正敏感的图请用文章密码。</li>
+<li>内置密钥是公开的，真正敏感的图请用自定义密码。</li>
 </ul>
-<p>代码都在 <code>_tools/tjm-gui</code>、<code>scripts/tjm-images.js</code> 和 <code>source/js/tjm-images.js</code> 里，想改随时可以改。</p>
-
+<p>代码在 <code>_tools/tjm-gui</code>、<code>scripts/tjm-images.js</code> 和 <code>source/js/tjm-images.js</code> 里，想改随时可以改。</p>
+<div class="tjm-lock" hidden data-tjm-verify="gpyHJq6pcIC8qYpZDzutYUByExCwt/Iv4FcTIQ0/Ai0=" data-tjm-hint="演示密码">
+  <div class="tjm-lock-title"></div>
+  <div class="tjm-lock-row">
+    <input class="tjm-pass" type="password" placeholder="密码提示：演示密码" autocomplete="off">
+    <button class="tjm-unlock" type="button">解锁图片</button>
+  </div>
+  <div class="tjm-msg"></div>
+</div>
 		</div>
 
 		
@@ -611,7 +609,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-12 21:23:56
+                    :</strong> 2026-12-12 21:31:28
             </li>
         
         <li>
@@ -711,7 +709,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">给图床加一层壳：自己写一个图片加密插件</div>
-		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%A4%E5%B1%82%E7%BB%93%E6%9E%84"><span class="nav-text">两层结构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F"><span class="nav-text">文件格式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8A%A0%E5%AF%86%E5%B7%A5%E5%85%B7"><span class="nav-text">加密工具</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BD%91%E9%A1%B5%E7%AB%AF%E6%80%8E%E4%B9%88%E8%A7%A3%E5%AF%86"><span class="nav-text">网页端怎么解密</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E6%AD%A5%E9%AA%A4"><span class="nav-text">使用步骤</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%87%A0%E4%B8%AA%E5%9D%91"><span class="nav-text">几个坑</span></a></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%A4%E7%A7%8D%E6%A8%A1%E5%BC%8F"><span class="nav-text">两种模式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F"><span class="nav-text">文件格式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8A%A0%E5%AF%86%E5%B7%A5%E5%85%B7"><span class="nav-text">加密工具</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BD%91%E9%A1%B5%E7%AB%AF%E6%80%8E%E4%B9%88%E8%A7%A3%E5%AF%86"><span class="nav-text">网页端怎么解密</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9C%A8%E6%96%87%E7%AB%A0%E9%87%8C%E4%BD%BF%E7%94%A8"><span class="nav-text">在文章里使用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%AC%E6%96%87%E7%9A%84%E6%BC%94%E7%A4%BA"><span class="nav-text">本文的演示</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%87%A0%E4%B8%AA%E5%9D%91"><span class="nav-text">几个坑</span></a></li></ol>
 
 	</div>
 </div>
