@@ -1,9 +1,10 @@
 /* tjm 图片解密（浏览器端）
- * 与 _tools/tjm/cli.js 的格式一致：TJM1 + iter(4) + salt(16) + nonce(12) + AES-GCM(密文+tag)
+ * 格式：TJM1（旧，需密码）/ TJM2（flags bit0 = 内置密码模式）
  */
 (function () {
   'use strict';
-  var MAGIC = [0x54, 0x4a, 0x4d, 0x31];
+  var MAGIC1 = [0x54, 0x4a, 0x4d, 0x31];
+  var MAGIC2 = [0x54, 0x4a, 0x4d, 0x32];
   var VERIFY_SALT = new TextEncoder().encode('tjm-verify');
   var VERIFY_ITER = 150000;
   var keyCache = new Map();
@@ -11,8 +12,10 @@
 
   function enc(s) { return new TextEncoder().encode(s); }
   function toB64(buf) { var s = ''; var b = new Uint8Array(buf); for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
-  function fromB64(b64) { var s = atob(b64); var b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+  function same(a, arr) { for (var i = 0; i < 4; i++) if (a[i] !== arr[i]) return false; return true; }
   function concat(a, b) { var c = new Uint8Array(a.length + b.length); c.set(a, 0); c.set(b, a.length); return c; }
+
+  function defaultPassword() { return window.__TJM_DEFAULT__ || ''; }
 
   function guessMime(src) {
     var m = /\.(png|jpe?g|gif|webp|avif|bmp)\.tjm(\?|$)/i.exec(src);
@@ -44,31 +47,46 @@
       .then(function (bits) { return toB64(bits) === verifyB64; });
   }
 
-  function decryptImage(img, password) {
+  // 解析并解密一个已下载的 .tjm
+  function decryptBuffer(buf, password) {
+    var u8 = new Uint8Array(buf);
+    if (u8.length < 56) return Promise.reject(new Error('文件不完整'));
+    var iterations, salt, nonce, data, tag;
+    if (same(u8, MAGIC1)) {
+      iterations = new DataView(u8.buffer).getUint32(4, false);
+      salt = u8.slice(8, 24); nonce = u8.slice(24, 36);
+      data = u8.slice(36, u8.length - 16); tag = u8.slice(u8.length - 16);
+    } else if (same(u8, MAGIC2)) {
+      iterations = new DataView(u8.buffer).getUint32(5, false);
+      salt = u8.slice(9, 25); nonce = u8.slice(25, 37);
+      data = u8.slice(37, u8.length - 16); tag = u8.slice(u8.length - 16);
+    } else {
+      return Promise.reject(new Error('不是 tjm 文件'));
+    }
+    return deriveKey(password, salt, iterations).then(function (key) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce, tagLength: 128 }, key, concat(data, tag));
+    });
+  }
+
+  function isBuiltin(buf) {
+    var u8 = new Uint8Array(buf);
+    return same(u8, MAGIC2) && (u8[4] & 1) === 1;
+  }
+
+  function applyPlain(img, plain) {
     var src = img.getAttribute('data-tjm-src');
-    return fetch(src, { cache: 'force-cache', credentials: 'omit' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('下载失败（HTTP ' + res.status + '）');
-        return res.arrayBuffer();
-      })
-      .then(function (ab) {
-        var buf = new Uint8Array(ab);
-        if (buf.length < 52) throw new Error('文件不完整');
-        for (var i = 0; i < 4; i++) if (buf[i] !== MAGIC[i]) throw new Error('不是 tjm 文件');
-        var iter = new DataView(buf.buffer).getUint32(4, false);
-        var salt = buf.slice(8, 24);
-        var nonce = buf.slice(24, 36);
-        var data = buf.slice(36, buf.length - 16);
-        var tag = buf.slice(buf.length - 16);
-        return deriveKey(password, salt, iter).then(function (key) {
-          return crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce, tagLength: 128 }, key, concat(data, tag));
-        });
-      })
-      .then(function (plain) {
-        var blob = new Blob([plain], { type: guessMime(src) });
-        img.src = URL.createObjectURL(blob);
-        img.classList.add('tjm-ready');
-      });
+    var blob = new Blob([plain], { type: guessMime(src) });
+    img.src = URL.createObjectURL(blob);
+    img.classList.add('tjm-ready');
+  }
+
+  function fetchBuf(img) {
+    if (img.__tjmBuf) return Promise.resolve(img.__tjmBuf);
+    var src = img.getAttribute('data-tjm-src');
+    return fetch(src, { cache: 'force-cache', credentials: 'omit' }).then(function (res) {
+      if (!res.ok) throw new Error('下载失败（HTTP ' + res.status + '）');
+      return res.arrayBuffer();
+    }).then(function (buf) { img.__tjmBuf = buf; return buf; });
   }
 
   function setMsg(lock, text, kind) {
@@ -78,11 +96,16 @@
     el.className = 'tjm-msg' + (kind ? ' ' + kind : '');
   }
 
+  function protectedImages() {
+    return [].slice.call(document.querySelectorAll('img[data-tjm-src]')).filter(function (img) {
+      return img.__tjmNeedPass && !img.classList.contains('tjm-ready');
+    });
+  }
+
   function unlock(lock, password) {
-    var imgs = [].slice.call(document.querySelectorAll('img[data-tjm-src]'));
+    var imgs = protectedImages();
     var btn = lock.querySelector('.tjm-unlock');
     var input = lock.querySelector('.tjm-pass');
-    if (!imgs.length) return Promise.resolve();
     if (btn) { btn.disabled = true; btn.textContent = '解密中…'; }
     setMsg(lock, '正在校验密码…');
     return verifyPassword(password, lock.getAttribute('data-tjm-verify') || '')
@@ -91,62 +114,88 @@
         var done = 0;
         return imgs.reduce(function (chain, img) {
           return chain.then(function () {
-            return decryptImage(img, password).then(function () {
-              done++;
-              setMsg(lock, '解密中 ' + done + '/' + imgs.length + '…');
-            });
+            return fetchBuf(img)
+              .then(function (buf) { return decryptBuffer(buf, password); })
+              .then(function (plain) {
+                applyPlain(img, plain);
+                done++;
+                setMsg(lock, '解密中 ' + done + '/' + imgs.length + '…');
+              });
           });
         }, Promise.resolve()).then(function () {
           try { sessionStorage.setItem(STORE_KEY, password); } catch (e) {}
           setMsg(lock, '已解锁 ' + imgs.length + ' 张图片', 'ok');
-          if (btn) btn.textContent = '已解锁';
+          lock.hidden = true;
         });
       })
       .catch(function (e) {
         setMsg(lock, e.message || '解密失败', 'err');
         if (btn) { btn.disabled = false; btn.textContent = '解锁图片'; }
         throw e;
-      })
-      .finally(function () {
-        if (btn && btn.textContent === '解密中…') { btn.disabled = false; btn.textContent = '解锁图片'; }
       });
   }
 
-  function init() {
+  // 扫描：先尝试内置密码自动解密，剩下的标记为需要密码
+  function scan() {
     var lock = document.querySelector('.tjm-lock');
-    var imgs = document.querySelectorAll('img[data-tjm-src]');
-    if (!lock || !imgs.length) return;
-    if (lock.__tjmReady) return;   // 防止 MutationObserver 反复重入、把提示信息重置
+    if (!lock || lock.__tjmReady) return;
     lock.__tjmReady = true;
 
-    var btn = lock.querySelector('.tjm-unlock');
-    var input = lock.querySelector('.tjm-pass');
-    if (btn && !btn.__tjmBound) {
-      btn.__tjmBound = true;
-      btn.addEventListener('click', function () {
-        unlock(lock, (input && input.value) || '').catch(function () {});
-      });
-      if (input) input.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') { e.preventDefault(); unlock(lock, input.value).catch(function () {}); }
-      });
-    }
+    var imgs = [].slice.call(document.querySelectorAll('img[data-tjm-src]')).filter(function (img) {
+      return !img.__tjmScanned;
+    });
+    if (!imgs.length) return;
 
-    var saved = '';
-    try { saved = sessionStorage.getItem(STORE_KEY) || ''; } catch (e) {}
-    if (saved) {
-      unlock(lock, saved).catch(function () {
-        try { sessionStorage.removeItem(STORE_KEY); } catch (e) {}
+    var builtin = defaultPassword();
+    var pending = 0;
+
+    imgs.forEach(function (img) {
+      img.__tjmScanned = true;
+      fetchBuf(img).then(function (buf) {
+        if (isBuiltin(buf) && builtin) {
+          return decryptBuffer(buf, builtin)
+            .then(function (plain) { applyPlain(img, plain); })
+            .catch(function () { img.__tjmNeedPass = true; });
+        }
+        img.__tjmNeedPass = true;
+      }).catch(function (e) {
+        img.__tjmNeedPass = true;
+        img.__tjmError = e.message;
       });
-    } else if (!lock.querySelector('.tjm-msg').textContent) {
-      setMsg(lock, '输入密码后解锁本文图片');
-    }
+    });
+
+    // 等所有图片下载/判断完再决定是否显示密码框
+    var check = setInterval(function () {
+      var left = imgs.filter(function (i) { return !i.classList.contains('tjm-ready') && !i.__tjmNeedPass && !i.__tjmError; });
+      if (left.length) return;
+      clearInterval(check);
+      var need = protectedImages();
+      if (!need.length) { lock.hidden = true; return; }
+      lock.hidden = false;
+      lock.querySelector('.tjm-lock-title').textContent = '本文有 ' + need.length + ' 张加密图片';
+
+      var btn = lock.querySelector('.tjm-unlock');
+      var input = lock.querySelector('.tjm-pass');
+      if (btn && !btn.__tjmBound) {
+        btn.__tjmBound = true;
+        btn.addEventListener('click', function () { unlock(lock, (input && input.value) || '').catch(function () {}); });
+        if (input) input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); unlock(lock, input.value).catch(function () {}); }
+        });
+      }
+
+      var saved = '';
+      try { saved = sessionStorage.getItem(STORE_KEY) || ''; } catch (e) {}
+      if (saved) {
+        unlock(lock, saved).catch(function () { try { sessionStorage.removeItem(STORE_KEY); } catch (e) {} });
+      } else {
+        setMsg(lock, '输入密码后解锁本文图片');
+      }
+    }, 120);
   }
 
   var timer = null;
-  function schedule() {
-    clearTimeout(timer);
-    timer = setTimeout(init, 120);
-  }
+  function schedule() { clearTimeout(timer); timer = setTimeout(scan, 120); }
 
   ['swup:page:view', 'swup:content:replace', 'swup:visit:end', 'pjax:complete'].forEach(function (ev) {
     document.addEventListener(ev, schedule);
@@ -155,9 +204,7 @@
   else schedule();
   window.addEventListener('load', schedule);
 
-  var observer = null;
   if (window.MutationObserver) {
-    observer = new MutationObserver(schedule);
-    observer.observe(document.documentElement, { childList: true, subtree: true });
+    new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
   }
 })();
