@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+  <rect width="320" height="200" rx="12" fill="#1a1a1a" stroke="#333"/>
+  <g fill="none" stroke="#c41e3a" stroke-width="6" stroke-linecap="round">
+    <rect x="138" y="92" width="44" height="34" rx="6"/>
+    <path d="M146 92v-10a14 14 0 0 1 28 0v10"/>
+  </g>
+  <circle cx="160" cy="108" r="4" fill="#c41e3a"/>
+  <text x="160" y="152" text-anchor="middle" fill="#888" font-family="sans-serif" font-size="13">加密图片 · 解锁后显示</text>
+</svg>
