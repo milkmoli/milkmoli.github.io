@@ -79,6 +79,13 @@
     var blob = new Blob([bytes], { type: guessMime(img.getAttribute('data-tjm-src')) });
     img.src = URL.createObjectURL(blob);
     img.classList.add('tjm-ready');
+    var fig = img.closest('.tjm-figure');
+    if (fig) { fig.classList.remove('tjm-pending'); fig.classList.remove('tjm-locked'); fig.classList.add('tjm-revealed'); }
+  }
+
+  function markLocked(img) {
+    var fig = img.closest('.tjm-figure');
+    if (fig) { fig.classList.remove('tjm-pending'); fig.classList.add('tjm-locked'); }
   }
 
   function fetchBuf(img) {
@@ -105,11 +112,11 @@
   function tryBuiltin(img) {
     var builtin = defaultPassword();
     return fetchBuf(img).then(function (buf) {
-      if (!builtin) { img.__tjmNeedPass = true; return; }
+      if (!builtin) { img.__tjmNeedPass = true; markLocked(img); return; }
       return decryptLayer(buf, builtin)
         .then(function (plain) { applyPlain(img, plain); })
-        .catch(function () { img.__tjmNeedPass = true; });
-    }).catch(function (e) { img.__tjmNeedPass = true; img.__tjmError = e.message; });
+        .catch(function () { img.__tjmNeedPass = true; markLocked(img); });
+    }).catch(function (e) { img.__tjmNeedPass = true; img.__tjmError = e.message; markLocked(img); });
   }
 
   // 用文章密码解锁：先解外层；如果里面还是 tjm，就再用内置密码解内层

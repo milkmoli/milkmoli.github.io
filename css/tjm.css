@@ -2,6 +2,13 @@
 .tjm-img{max-width:100%;border-radius:12px;border:1px solid var(--border,#333);background:#111;opacity:.9}
 .tjm-img.tjm-ready{opacity:1}
 .tjm-figure figcaption{font-size:12.5px;color:var(--third-text-color,#888);margin-top:6px}
+
+/* 解密前：不显示“加密占位图”，只留一块骨架，避免闪烁 */
+.tjm-figure.tjm-pending{position:relative;min-height:160px;border-radius:12px;overflow:hidden;background:linear-gradient(100deg,#141414 30%,#1e1e1e 50%,#141414 70%);background-size:200% 100%;animation:tjm-shimmer 1.2s ease-in-out infinite}
+.tjm-figure.tjm-pending .tjm-img{visibility:hidden}
+.tjm-figure.tjm-pending figcaption{display:none}
+@keyframes tjm-shimmer{0%{background-position:150% 0}100%{background-position:-50% 0}}
+
 .tjm-lock{margin:26px 0 8px;padding:18px;border:1px solid var(--border,#333);border-radius:14px;background:var(--second-background-color,#161616)}
 .tjm-lock-title{font-size:14px;font-weight:600;color:var(--second-text-color,#ddd);margin-bottom:12px}
 .tjm-lock-row{display:flex;gap:10px;flex-wrap:wrap}
