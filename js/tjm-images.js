@@ -24,6 +24,22 @@
 
   function defaultPassword() { return window.__TJM_DEFAULT__ || ''; }
 
+  // 新命名是 示例.tjm，名字里没有扩展名，只能从解密后的字节判断类型
+  function sniffMime(bytes) {
+    var b = bytes;
+    if (b.length >= 4 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'image/png';
+    if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
+    if (b.length >= 4 && b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38) return 'image/gif';
+    if (b.length >= 12 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return 'image/webp';
+    if (b.length >= 2 && b[0] === 0x42 && b[1] === 0x4d) return 'image/bmp';
+    if (b.length >= 12) {
+      var brand = String.fromCharCode(b[8], b[9], b[10], b[11]);
+      if (/avif|avis/i.test(brand)) return 'image/avif';
+      if (/heic|heix|mif1/i.test(brand)) return 'image/heic';
+    }
+    return 'application/octet-stream';
+  }
+
   function guessMime(src) {
     var m = /\.(png|jpe?g|gif|webp|avif|bmp)\.tjm(\?|$)/i.exec(src);
     if (!m) return 'application/octet-stream';
@@ -76,7 +92,7 @@
   }
 
   function applyPlain(img, bytes) {
-    var blob = new Blob([bytes], { type: guessMime(img.getAttribute('data-tjm-src')) });
+    var blob = new Blob([bytes], { type: sniffMime(bytes) || guessMime(img.getAttribute('data-tjm-src')) });
     img.src = URL.createObjectURL(blob);
     img.classList.add('tjm-ready');
     var fig = img.closest('.tjm-figure');
