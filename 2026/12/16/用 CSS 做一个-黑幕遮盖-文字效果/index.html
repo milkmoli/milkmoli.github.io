@@ -94,7 +94,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://milkmoli.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-12-16T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-16T10:52:13.584Z">
+<meta property="article:modified_time" content="2026-12-16T11:58:01.385Z">
 <meta property="article:author" content="milkmoli">
 <meta property="article:tag" content="CSS">
 <meta property="article:tag" content="Hexo">
@@ -474,8 +474,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-16 18:52:13</span>
-            <span class="mobile">2026-12-16 18:52:13</span>
+            <span class="desktop">2026-12-16 19:58:01</span>
+            <span class="mobile">2026-12-16 19:58:01</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -545,10 +545,64 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h1 id="用-CSS-做一个”黑幕遮盖”文字效果"><a href="#用-CSS-做一个”黑幕遮盖”文字效果" class="headerlink" title="用 CSS 做一个”黑幕遮盖”文字效果"></a>用 CSS 做一个”黑幕遮盖”文字效果</h1><p>起因很简单：我想在文章里藏一段话，默认被一整块黑色完全挡住，鼠标移上去、或者手机点一下，黑幕才淡出。</p>
+			<p>起因很简单：我想在文章里藏一段话，默认被一整块黑色完全挡住，鼠标移上去、或者手机点一下，黑幕才淡出。</p>
 <p>第一反应是找浏览器自带的写法。<code>&lt;s&gt;</code>、<code>&lt;del&gt;</code>、<code>&lt;strike&gt;</code> 确实自带”删除线”，但它们只画一条细线，盖不住字。浏览器没有”黑幕”这个标签。</p>
 <p>那就自己写。最后发现，核心代码不到二十行。</p>
-<h2 id="🔍-先搞清楚：浏览器到底给了什么"><a href="#🔍-先搞清楚：浏览器到底给了什么" class="headerlink" title="🔍 先搞清楚：浏览器到底给了什么"></a>🔍 先搞清楚：浏览器到底给了什么</h2><p>能触发默认删除线的 HTML 标签有三个：</p>
+<h2 id="👀-先试一下"><a href="#👀-先试一下" class="headerlink" title="👀 先试一下"></a>👀 先试一下</h2><p>下面这段文字默认被黑幕完全盖住。<strong>鼠标移上去，或者点一下</strong>：</p>
+<div class="article-mask-demo">
+  <p><s class="article-mask-item" onclick="window.toggleArticleMask(this)">这段文字默认被黑幕完全盖住，悬停或点一下试试</s></p>
+  <p><s class="article-mask-item" onclick="window.toggleArticleMask(this)">这一段也一样，两段互不干扰</s></p>
+</div>
+
+<style>
+.article-mask-demo {
+  --mask-color: #000;
+  padding: 20px 24px;
+  border-radius: 8px;
+  background: #f5f5f5;
+  margin: 20px 0;
+  color: #222;
+}
+.dark .article-mask-demo {
+  --mask-color: #f0f0f0;
+  background: #1a1a1a;
+  color: #f0f0f0;
+}
+.article-mask-item {
+  text-decoration: none;
+  background: var(--mask-color);
+  color: transparent;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.article-mask-item.open {
+  background: transparent;
+  color: inherit;
+}
+@media (hover: hover) {
+  .article-mask-item:hover {
+    background: transparent;
+    color: inherit;
+  }
+}
+</style>
+<script>
+if (!window.__articleMaskBound) {
+  window.__articleMaskBound = true;
+  window.toggleArticleMask = function (el) { el.classList.toggle('open'); };
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('.article-mask-item.open').forEach(function (el) {
+      if (!el.contains(e.target)) el.classList.remove('open');
+    });
+  });
+}
+</script>
+
+<p>如果你在深色模式下访问这篇文章，上面这块黑幕会变成浅色——下面讲原理。</p>
+<h2 id="🔍-浏览器到底给了什么"><a href="#🔍-浏览器到底给了什么" class="headerlink" title="🔍 浏览器到底给了什么"></a>🔍 浏览器到底给了什么</h2><p>能触发默认删除线的 HTML 标签有三个：</p>
 <table>
 <thead>
 <tr>
@@ -609,91 +663,62 @@
 <td>每行各一块</td>
 </tr>
 </tbody></table>
-<h2 id="🛠️-完整代码"><a href="#🛠️-完整代码" class="headerlink" title="🛠️ 完整代码"></a>🛠️ 完整代码</h2><p>先给一个能直接保存成 <code>.html</code> 打开的最小 demo。<code>&lt;html&gt;</code> 上挂了 <code>swup-enabled light</code>，这是为了模拟 Redefine 的 class 结构，下面会讲。</p>
-<pre><code class="language-html">&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;zh-CN&quot; class=&quot;swup-enabled light&quot;&gt;
-&lt;head&gt;
-&lt;meta charset=&quot;UTF-8&quot;&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-&lt;title&gt;黑幕遮盖效果&lt;/title&gt;
-&lt;style&gt;
-  :root {
-    --mask-color: #000;        /* 浅色模式：黑幕 */
-  }
+<h2 id="🛠️-完整代码"><a href="#🛠️-完整代码" class="headerlink" title="🛠️ 完整代码"></a>🛠️ 完整代码</h2><p>下面是一个能直接保存成 <code>.html</code> 打开的最小 demo，包含两种方案、移动端点击切换、点击别处恢复、深色模式适配。</p>
+<div class="code-container" data-rel="Html"><figure class="iseeu highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">html</span> <span class="attr">lang</span>=<span class="string">&quot;zh-CN&quot;</span> <span class="attr">class</span>=<span class="string">&quot;swup-enabled light&quot;</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">head</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">meta</span> <span class="attr">charset</span>=<span class="string">&quot;UTF-8&quot;</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">meta</span> <span class="attr">name</span>=<span class="string">&quot;viewport&quot;</span> <span class="attr">content</span>=<span class="string">&quot;width=device-width, initial-scale=1.0&quot;</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">title</span>&gt;</span>黑幕遮盖效果<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">style</span>&gt;</span><span class="language-css"></span></span><br><span class="line"><span class="language-css">  <span class="selector-pseudo">:root</span> &#123;</span></span><br><span class="line"><span class="language-css">    <span class="attr">--mask-color</span>: <span class="number">#000</span>;        <span class="comment">/* 浅色模式：黑幕 */</span></span></span><br><span class="line"><span class="language-css">  &#125;</span></span><br><span class="line"><span class="language-css"></span></span><br><span class="line"><span class="language-css">  <span class="comment">/* Redefine 在深色模式下给 &lt;html&gt; 挂 .dark */</span></span></span><br><span class="line"><span class="language-css">  <span class="selector-pseudo">:root</span><span class="selector-class">.dark</span> &#123;</span></span><br><span class="line"><span class="language-css">    <span class="attr">--mask-color</span>: <span class="number">#f0f0f0</span>;     <span class="comment">/* 深色模式：白幕 */</span></span></span><br><span class="line"><span class="language-css">  &#125;</span></span><br><span class="line"><span class="language-css"></span></span><br><span class="line"><span class="language-css">  <span class="selector-tag">body</span> &#123;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">margin</span>: <span class="number">0</span>;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">min-height</span>: <span class="number">100vh</span>;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">display</span>: flex;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">flex-direction</span>: column;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">justify-content</span>: center;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">align-items</span>: center;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">gap</span>: <span class="number">40px</span>;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">font-family</span>: system-ui, <span class="string">&quot;PingFang SC&quot;</span>, <span class="string">&quot;Microsoft YaHei&quot;</span>, sans-serif;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">font-size</span>: <span class="number">20px</span>;</span></span><br><span class="line"><span class="language-css">  &#125;</span></span><br><span class="line"><span class="language-css"></span></span><br><span class="line"><span class="language-css">  <span class="comment">/* 方案一：元素自身当黑幕 */</span></span></span><br><span class="line"><span class="language-css">  <span class="selector-class">.mask1</span> &#123;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">text-decoration</span>: none;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">background</span>: <span class="built_in">var</span>(--mask-color);</span></span><br><span class="line"><span class="language-css">    <span class="attribute">color</span>: transparent;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">padding</span>: <span class="number">2px</span> <span class="number">8px</span>;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">border-radius</span>: <span class="number">4px</span>;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">cursor</span>: pointer;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">transition</span>: background-color .<span class="number">25s</span> ease, color .<span class="number">25s</span> ease;</span></span><br><span class="line"><span class="language-css">    -webkit-tap-highlight-<span class="attribute">color</span>: transparent;</span></span><br><span class="line"><span class="language-css">  &#125;</span></span><br><span class="line"><span class="language-css">  <span class="selector-class">.mask1</span><span class="selector-class">.open</span> &#123; <span class="attribute">background</span>: transparent; <span class="attribute">color</span>: inherit; &#125;</span></span><br><span class="line"><span class="language-css"></span></span><br><span class="line"><span class="language-css">  <span class="comment">/* 方案二：伪元素盖一层 */</span></span></span><br><span class="line"><span class="language-css">  <span class="selector-class">.mask2</span> &#123;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">text-decoration</span>: none;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">position</span>: relative;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">display</span>: inline-block;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">padding</span>: <span class="number">2px</span> <span class="number">8px</span>;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">cursor</span>: pointer;</span></span><br><span class="line"><span class="language-css">    -webkit-tap-highlight-<span class="attribute">color</span>: transparent;</span></span><br><span class="line"><span class="language-css">  &#125;</span></span><br><span class="line"><span class="language-css">  <span class="selector-class">.mask2</span><span class="selector-pseudo">::after</span> &#123;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">content</span>: <span class="string">&quot;&quot;</span>;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">position</span>: absolute;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">inset</span>: <span class="number">0</span>;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">background</span>: <span class="built_in">var</span>(--mask-color);</span></span><br><span class="line"><span class="language-css">    <span class="attribute">border-radius</span>: <span class="number">4px</span>;</span></span><br><span class="line"><span class="language-css">    <span class="attribute">transition</span>: opacity .<span class="number">25s</span> ease;</span></span><br><span class="line"><span class="language-css">  &#125;</span></span><br><span class="line"><span class="language-css">  <span class="selector-class">.mask2</span><span class="selector-class">.open</span><span class="selector-pseudo">::after</span> &#123; <span class="attribute">opacity</span>: <span class="number">0</span>; &#125;</span></span><br><span class="line"><span class="language-css"></span></span><br><span class="line"><span class="language-css">  <span class="comment">/* 只让真正支持悬停的设备走 hover */</span></span></span><br><span class="line"><span class="language-css">  <span class="keyword">@media</span> (<span class="attribute">hover</span>: <span class="attribute">hover</span>) &#123;</span></span><br><span class="line"><span class="language-css">    <span class="selector-class">.mask1</span><span class="selector-pseudo">:hover</span> &#123; <span class="attribute">background</span>: transparent; <span class="attribute">color</span>: inherit; &#125;</span></span><br><span class="line"><span class="language-css">    <span class="selector-class">.mask2</span><span class="selector-pseudo">:hover</span><span class="selector-pseudo">::after</span> &#123; <span class="attribute">opacity</span>: <span class="number">0</span>; &#125;</span></span><br><span class="line"><span class="language-css">  &#125;</span></span><br><span class="line"><span class="language-css"></span><span class="tag">&lt;/<span class="name">style</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">head</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">body</span>&gt;</span></span><br><span class="line"></span><br><span class="line">  <span class="tag">&lt;<span class="name">s</span> <span class="attr">class</span>=<span class="string">&quot;mask1&quot;</span> <span class="attr">onclick</span>=<span class="string">&quot;toggleMask(this)&quot;</span>&gt;</span>方案一：这段文字被黑幕遮住了<span class="tag">&lt;/<span class="name">s</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">s</span> <span class="attr">class</span>=<span class="string">&quot;mask2&quot;</span> <span class="attr">onclick</span>=<span class="string">&quot;toggleMask(this)&quot;</span>&gt;</span>方案二：这段文字也被黑幕遮住了<span class="tag">&lt;/<span class="name">s</span>&gt;</span></span><br><span class="line"></span><br><span class="line">  <span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">    <span class="keyword">function</span> <span class="title function_">toggleMask</span>(<span class="params">el</span>) &#123; el.<span class="property">classList</span>.<span class="title function_">toggle</span>(<span class="string">&#x27;open&#x27;</span>); &#125;</span></span><br><span class="line"><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">    <span class="variable language_">document</span>.<span class="title function_">addEventListener</span>(<span class="string">&#x27;click&#x27;</span>, <span class="keyword">function</span> (<span class="params">e</span>) &#123;</span></span><br><span class="line"><span class="language-javascript">      <span class="variable language_">document</span>.<span class="title function_">querySelectorAll</span>(<span class="string">&#x27;.mask1.open, .mask2.open&#x27;</span>).<span class="title function_">forEach</span>(<span class="keyword">function</span> (<span class="params">el</span>) &#123;</span></span><br><span class="line"><span class="language-javascript">        <span class="keyword">if</span> (!el.<span class="title function_">contains</span>(e.<span class="property">target</span>)) el.<span class="property">classList</span>.<span class="title function_">remove</span>(<span class="string">&#x27;open&#x27;</span>);</span></span><br><span class="line"><span class="language-javascript">      &#125;);</span></span><br><span class="line"><span class="language-javascript">    &#125;);</span></span><br><span class="line"><span class="language-javascript">  </span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br><span class="line"></span><br><span class="line"><span class="tag">&lt;/<span class="name">body</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">html</span>&gt;</span></span><br></pre></td></tr></table></figure></div>
 
-  /* Redefine 在深色模式下给 &lt;html&gt; 挂 .dark */
-  :root.dark {
-    --mask-color: #f0f0f0;     /* 深色模式：白幕 */
-  }
+<p>保存成 <code>test.html</code>，双击打开。鼠标移上去、或者点一下，黑幕淡出；点别处，黑幕重新盖上。</p>
+<h2 id="🌗-深色模式：主题切换的是-class"><a href="#🌗-深色模式：主题切换的是-class" class="headerlink" title="🌗 深色模式：主题切换的是 class"></a>🌗 深色模式：主题切换的是 class</h2><p>一开始我用的是 <code>prefers-color-scheme</code> 媒体查询，后来发现 Redefine 不是这么干的。</p>
+<p>它直接在 <code>&lt;html&gt;</code> 上挂 class：浅色是 <code>class=&quot;swup-enabled light&quot;</code>，深色是 <code>class=&quot;swup-enabled dark&quot;</code>。</p>
+<p>那就简单了，不需要媒体查询，也不需要 <code>data-theme</code>：</p>
+<div class="code-container" data-rel="Css"><figure class="iseeu highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-pseudo">:root</span> &#123;</span><br><span class="line">  <span class="attr">--mask-color</span>: <span class="number">#000</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-pseudo">:root</span><span class="selector-class">.dark</span> &#123;</span><br><span class="line">  <span class="attr">--mask-color</span>: <span class="number">#f0f0f0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 40px;
-    font-family: system-ui, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif;
-    font-size: 20px;
-  }
+<p><code>:root</code> 和 <code>:root.dark</code> 优先级一样，后者写在后面就会覆盖前者。<code>.light</code> 根本不用写——它的值就是默认值。</p>
+<p>深色模式下背景是黑的，黑幕必须反过来用浅色，否则”黑幕融进黑背景”，等于没盖。逻辑其实一直没变：<strong>用对比色把内容遮住</strong>。</p>
+<p>如果觉得纯白太刺眼，可以把深色模式的 <code>--mask-color</code> 调成 <code>#e0e0e0</code> 或 <code>#d0d0d0</code>。</p>
+<h2 id="📱-移动端：hover-不够用"><a href="#📱-移动端：hover-不够用" class="headerlink" title="📱 移动端：hover 不够用"></a>📱 移动端：hover 不够用</h2><p>第一个版本只有 <code>:hover</code>，手机点一下只闪一下，抬起手指就恢复。</p>
+<p>原因是触摸屏的 <code>:hover</code> 不可靠。所以做了两件事：</p>
+<ol>
+<li><strong>把 hover 关进 <code>@media (hover: hover)</code></strong>，只有鼠标设备才启用，手机触摸后不会残留”悬停中”的状态。</li>
+<li><strong>加一个 <code>.open</code> 类</strong>，点击时 <code>toggle</code>，展开&#x2F;收起由状态控制，不依赖 hover。</li>
+</ol>
+<p>然后遇到第二个问题：点开一个之后，点页面别处，黑幕不恢复。</p>
+<p>于是补了一段全局监听：</p>
+<div class="code-container" data-rel="Js"><figure class="iseeu highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable language_">document</span>.<span class="title function_">addEventListener</span>(<span class="string">&#x27;click&#x27;</span>, <span class="keyword">function</span> (<span class="params">e</span>) &#123;</span><br><span class="line">  <span class="variable language_">document</span>.<span class="title function_">querySelectorAll</span>(<span class="string">&#x27;.mask1.open, .mask2.open&#x27;</span>).<span class="title function_">forEach</span>(<span class="keyword">function</span> (<span class="params">el</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (!el.<span class="title function_">contains</span>(e.<span class="property">target</span>)) el.<span class="property">classList</span>.<span class="title function_">remove</span>(<span class="string">&#x27;open&#x27;</span>);</span><br><span class="line">  &#125;);</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure></div>
 
-  /* 方案一：元素自身当黑幕 */
-  .mask1 {
-    text-decoration: none;
-    background: var(--mask-color);
-    color: transparent;
-    padding: 2px 8px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color .25s ease, color .25s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .mask1.open { background: transparent; color: inherit; }
+<p>点黑幕自己时 <code>contains</code> 为真，不会被误清除；点别处时不在元素内部，就移除 <code>.open</code>。不需要 <code>stopPropagation</code>。</p>
+<p>最后的行为：</p>
+<ul>
+<li>桌面：悬停即显示，移开恢复，点击可锁定展开</li>
+<li>手机：点一下展开，再点一下或点别处收起</li>
+</ul>
+<h2 id="📦-放进-Redefine-的-inject"><a href="#📦-放进-Redefine-的-inject" class="headerlink" title="📦 放进 Redefine 的 inject"></a>📦 放进 Redefine 的 inject</h2><p>Redefine 提供了 <code>inject</code> 配置，可以把自定义 CSS&#x2F;JS 注入全站。在 <code>_config.redefine.yml</code> 里这样写：</p>
+<div class="code-container" data-rel="Yaml"><figure class="iseeu highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">inject:</span></span><br><span class="line">  <span class="attr">enable:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">head:</span> <span class="string">|</span></span><br><span class="line"><span class="string">    &lt;style&gt;</span></span><br><span class="line"><span class="string">      :root &#123; --mask-color: #000; &#125;</span></span><br><span class="line"><span class="string">      :root.dark &#123; --mask-color: #f0f0f0; &#125;</span></span><br><span class="line"><span class="string"></span></span><br><span class="line">      <span class="string">.mask1</span> &#123;</span><br><span class="line">        <span class="attr">text-decoration:</span> <span class="string">none;</span></span><br><span class="line">        <span class="attr">background:</span> <span class="string">var(--mask-color);</span></span><br><span class="line">        <span class="attr">color:</span> <span class="string">transparent;</span></span><br><span class="line">        <span class="attr">padding:</span> <span class="string">2px</span> <span class="string">8px;</span></span><br><span class="line">        <span class="attr">border-radius:</span> <span class="string">4px;</span></span><br><span class="line">        <span class="attr">cursor:</span> <span class="string">pointer;</span></span><br><span class="line">        <span class="attr">transition:</span> <span class="string">background-color</span> <span class="string">.25s</span> <span class="string">ease</span>, <span class="string">color</span> <span class="string">.25s</span> <span class="string">ease;</span></span><br><span class="line">        <span class="string">-webkit-tap-highlight-color:</span> <span class="string">transparent;</span></span><br><span class="line">      &#125;</span><br><span class="line">      <span class="string">.mask1.open</span> &#123; <span class="attr">background:</span> <span class="string">transparent;</span> <span class="attr">color:</span> <span class="string">inherit;</span> &#125;</span><br><span class="line"></span><br><span class="line">      <span class="string">.mask2</span> &#123;</span><br><span class="line">        <span class="attr">text-decoration:</span> <span class="string">none;</span></span><br><span class="line">        <span class="attr">position:</span> <span class="string">relative;</span></span><br><span class="line">        <span class="attr">display:</span> <span class="string">inline-block;</span></span><br><span class="line">        <span class="attr">padding:</span> <span class="string">2px</span> <span class="string">8px;</span></span><br><span class="line">        <span class="attr">cursor:</span> <span class="string">pointer;</span></span><br><span class="line">        <span class="string">-webkit-tap-highlight-color:</span> <span class="string">transparent;</span></span><br><span class="line">      &#125;</span><br><span class="line">      <span class="string">.mask2::after</span> &#123;</span><br><span class="line">        <span class="attr">content:</span> <span class="string">&quot;&quot;</span><span class="string">;</span></span><br><span class="line">        <span class="attr">position:</span> <span class="string">absolute;</span></span><br><span class="line">        <span class="attr">inset:</span> <span class="number">0</span><span class="string">;</span></span><br><span class="line">        <span class="attr">background:</span> <span class="string">var(--mask-color);</span></span><br><span class="line">        <span class="attr">border-radius:</span> <span class="string">4px;</span></span><br><span class="line">        <span class="attr">transition:</span> <span class="string">opacity</span> <span class="string">.25s</span> <span class="string">ease;</span></span><br><span class="line">      &#125;</span><br><span class="line">      <span class="string">.mask2.open::after</span> &#123; <span class="attr">opacity:</span> <span class="number">0</span><span class="string">;</span> &#125;</span><br><span class="line"></span><br><span class="line">      <span class="attr">@media (hover:</span> <span class="string">hover)</span> &#123;</span><br><span class="line">        <span class="string">.mask1:hover</span> &#123; <span class="attr">background:</span> <span class="string">transparent;</span> <span class="attr">color:</span> <span class="string">inherit;</span> &#125;</span><br><span class="line">        <span class="string">.mask2:hover::after</span> &#123; <span class="attr">opacity:</span> <span class="number">0</span><span class="string">;</span> &#125;</span><br><span class="line">      &#125;</span><br><span class="line">    <span class="string">&lt;/style&gt;</span></span><br><span class="line">  <span class="attr">footer:</span> <span class="string">|</span></span><br><span class="line"><span class="string">    &lt;script&gt;</span></span><br><span class="line"><span class="string">      function toggleMask(el) &#123; el.classList.toggle(&#x27;open&#x27;); &#125;</span></span><br><span class="line"><span class="string">      document.addEventListener(&#x27;click&#x27;, function (e) &#123;</span></span><br><span class="line"><span class="string">        document.querySelectorAll(&#x27;.mask1.open, .mask2.open&#x27;).forEach(function (el) &#123;</span></span><br><span class="line"><span class="string">          if (!el.contains(e.target)) el.classList.remove(&#x27;open&#x27;);</span></span><br><span class="line"><span class="string">        &#125;);</span></span><br><span class="line"><span class="string">      &#125;);</span></span><br><span class="line"><span class="string">    &lt;/script&gt;</span></span><br></pre></td></tr></table></figure></div>
 
-  /* 方案二：伪元素盖一层 */
-  .mask2 {
-    text-decoration: none;
-    position: relative;
-    display: inline-block;
-    padding: 2px 8px;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .mask2::after {
-    content: &quot;&quot;;
-    position: absolute;
-    inset: 0;
-    background: var(--mask-color);
-    border-radius: 4px;
-    transition: opacity .25s ease;
-  }
-  .mask2.open::after { opacity: 0; }
+<h2 id="📝-怎么用"><a href="#📝-怎么用" class="headerlink" title="📝 怎么用"></a>📝 怎么用</h2><p>配置好之后，在任意文章里这样写：</p>
+<p><strong>单个遮盖：</strong></p>
+<div class="code-container" data-rel="Html"><figure class="iseeu highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">s</span> <span class="attr">class</span>=<span class="string">&quot;mask1&quot;</span> <span class="attr">onclick</span>=<span class="string">&quot;toggleMask(this)&quot;</span>&gt;</span>需要遮住的文字<span class="tag">&lt;/<span class="name">s</span>&gt;</span></span><br></pre></td></tr></table></figure></div>
 
-  /* 只让真正支持悬停的设备走 hover */
-  @media (hover: hover) {
-    .mask1:hover { background: transparent; color: inherit; }
-    .mask2:hover::after { opacity: 0; }
-  }
+<p><strong>列表里连续使用：</strong></p>
+<div class="code-container" data-rel="Html"><figure class="iseeu highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">ul</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">li</span>&gt;</span><span class="tag">&lt;<span class="name">s</span> <span class="attr">class</span>=<span class="string">&quot;mask1&quot;</span> <span class="attr">onclick</span>=<span class="string">&quot;toggleMask(this)&quot;</span>&gt;</span>第一条被遮住的内容<span class="tag">&lt;/<span class="name">s</span>&gt;</span><span class="tag">&lt;/<span class="name">li</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">li</span>&gt;</span><span class="tag">&lt;<span class="name">s</span> <span class="attr">class</span>=<span class="string">&quot;mask1&quot;</span> <span class="attr">onclick</span>=<span class="string">&quot;toggleMask(this)&quot;</span>&gt;</span>第二条被遮住的内容<span class="tag">&lt;/<span class="name">s</span>&gt;</span><span class="tag">&lt;/<span class="name">li</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">ul</span>&gt;</span></span><br></pre></td></tr></table></figure></div>
+
+<p>点开第二条时，第一条会自动恢复遮盖——全局监听会处理这个。</p>
+<p><strong>和正文混排：</strong></p>
+<div class="code-container" data-rel="Html"><figure class="iseeu highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">p</span>&gt;</span>答案是 <span class="tag">&lt;<span class="name">s</span> <span class="attr">class</span>=<span class="string">&quot;mask1&quot;</span> <span class="attr">onclick</span>=<span class="string">&quot;toggleMask(this)&quot;</span>&gt;</span>42<span class="tag">&lt;/<span class="name">s</span>&gt;</span>，先别急着看。<span class="tag">&lt;/<span class="name">p</span>&gt;</span></span><br></pre></td></tr></table></figure></div>
+
+<p><strong>用方案二（伪元素版）：</strong></p>
+<div class="code-container" data-rel="Html"><figure class="iseeu highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">s</span> <span class="attr">class</span>=<span class="string">&quot;mask2&quot;</span> <span class="attr">onclick</span>=<span class="string">&quot;toggleMask(this)&quot;</span>&gt;</span>这段文字用伪元素当黑幕<span class="tag">&lt;/<span class="name">s</span>&gt;</span></span><br></pre></td></tr></table></figure></div>
+
+<p>方案二的好处是文字始终可选中复制，黑幕只是浮在上面的一层。</p>
+<p><strong>想只在某篇文章里用</strong>，不配置 <code>inject</code> 也行。把 <code>&lt;style&gt;</code> 和 <code>&lt;script&gt;</code> 直接写进那篇 Markdown，Hexo 会原样输出：</p>
+<pre><code class="language-markdown">&lt;style&gt;
+.mask1 { /* ... */ }
 &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
 
-  &lt;s class=&quot;mask1&quot; onclick=&quot;toggleMask(this)&quot;&gt;方案一：这段文字被黑幕遮住了&lt;/s&gt;
-  &lt;s class=&quot;mask2&quot; onclick=&quot;toggleMask(this)&quot;&gt;方案二：这段文字也被黑幕遮住了&lt;/s&gt;
+&lt;s class=&quot;mask1&quot; onclick=&quot;toggleMask(this)&quot;&gt;这段文字被遮住了&lt;/s&gt;
 
-  &lt;script&gt;
-    function toggleMask(el) { el.classList.toggle(&#39;open&#39;); }
-
-    document.addEventListener(&#39;click&#39;, function (e) {
-      document.querySelectorAll(&#39;.mask1.open, .mask2.open&#39;).forEach(function (el) {
-        if (!el.contains(e.target)) el.classList.remove(&#39;open&#39;);
-      });
-    });
-  &lt;/script&gt;
-
-&lt;/body&gt;
-&lt;/html&gt;
+&lt;script&gt;
+function toggleMask(el) { el.classList.toggle(&#39;open&#39;); }
+&lt;/script&gt;
 </code></pre>
 
 		</div>
@@ -709,7 +734,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-16 18:52:13
+                    :</strong> 2026-12-16 19:58:01
             </li>
         
         <li>
@@ -817,7 +842,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">用 CSS 做一个&#34;黑幕遮盖&#34;文字效果</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%94%A8-CSS-%E5%81%9A%E4%B8%80%E4%B8%AA%E2%80%9D%E9%BB%91%E5%B9%95%E9%81%AE%E7%9B%96%E2%80%9D%E6%96%87%E5%AD%97%E6%95%88%E6%9E%9C"><span class="nav-text">用 CSS 做一个”黑幕遮盖”文字效果</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%94%8D-%E5%85%88%E6%90%9E%E6%B8%85%E6%A5%9A%EF%BC%9A%E6%B5%8F%E8%A7%88%E5%99%A8%E5%88%B0%E5%BA%95%E7%BB%99%E4%BA%86%E4%BB%80%E4%B9%88"><span class="nav-text">🔍 先搞清楚：浏览器到底给了什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%A7%A9-%E4%B8%A4%E7%A7%8D%E5%AE%9E%E7%8E%B0%E6%80%9D%E8%B7%AF"><span class="nav-text">🧩 两种实现思路</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%9B%A0%EF%B8%8F-%E5%AE%8C%E6%95%B4%E4%BB%A3%E7%A0%81"><span class="nav-text">🛠️ 完整代码</span></a></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%91%80-%E5%85%88%E8%AF%95%E4%B8%80%E4%B8%8B"><span class="nav-text">👀 先试一下</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%94%8D-%E6%B5%8F%E8%A7%88%E5%99%A8%E5%88%B0%E5%BA%95%E7%BB%99%E4%BA%86%E4%BB%80%E4%B9%88"><span class="nav-text">🔍 浏览器到底给了什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%A7%A9-%E4%B8%A4%E7%A7%8D%E5%AE%9E%E7%8E%B0%E6%80%9D%E8%B7%AF"><span class="nav-text">🧩 两种实现思路</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%9B%A0%EF%B8%8F-%E5%AE%8C%E6%95%B4%E4%BB%A3%E7%A0%81"><span class="nav-text">🛠️ 完整代码</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%8C%97-%E6%B7%B1%E8%89%B2%E6%A8%A1%E5%BC%8F%EF%BC%9A%E4%B8%BB%E9%A2%98%E5%88%87%E6%8D%A2%E7%9A%84%E6%98%AF-class"><span class="nav-text">🌗 深色模式：主题切换的是 class</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%93%B1-%E7%A7%BB%E5%8A%A8%E7%AB%AF%EF%BC%9Ahover-%E4%B8%8D%E5%A4%9F%E7%94%A8"><span class="nav-text">📱 移动端：hover 不够用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%93%A6-%E6%94%BE%E8%BF%9B-Redefine-%E7%9A%84-inject"><span class="nav-text">📦 放进 Redefine 的 inject</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%93%9D-%E6%80%8E%E4%B9%88%E7%94%A8"><span class="nav-text">📝 怎么用</span></a></li></ol>
 
 	</div>
 </div>
